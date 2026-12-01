@@ -11,3 +11,4 @@ build/
 
 # Archived Flutter app (see archive/mobile-flutter branch); local leftovers only
 apps/mobile-flutter/
+.firebase/
