@@ -10,9 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:rules": "vitest run --config vitest.rules.config.ts",
-    "build:pages": "tsc -b && vite build --mode ghpages && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
-    "deploy": "npm run build:pages && gh-pages -d dist --nojekyll -m \"Deploy web app\""
+    "test:rules": "vitest run --config vitest.rules.config.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

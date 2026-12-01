@@ -25,7 +25,11 @@ interface Props {
  *  Vet: creates/refreshes the pet fields only — the contact choice stays
  *  the owner's. */
 export function PetTagDialog({ open, onClose, uid, pet, ownerView, ownerName = '', ownerPhone = '' }: Props) {
-  const url = `${window.location.origin}${import.meta.env.BASE_URL}t/${pet.id}`;
+  const base = (
+    (import.meta.env.VITE_TAG_BASE_URL as string | undefined) ||
+    `${window.location.origin}${import.meta.env.BASE_URL}`
+  ).replace(/\/+$/, '');
+  const url = `${base}/t/${pet.id}`;
   const [showContact, setShowContact] = useState(false);
   const qrRef = useRef<HTMLDivElement>(null);
 

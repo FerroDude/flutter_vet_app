@@ -40,13 +40,20 @@ The old Flutter app (and its Cloud Functions) is archived on the `archive/mobile
   without asking.
 
 ## Deploy
-- GitHub Pages: `npm run deploy` builds with `--mode ghpages` (base `/flutter_vet_app/`, Firebase config
-  from `apps/web-react/.env.local`) and pushes `dist` to the `gh-pages` branch.
-- Live URL: https://ferrodude.github.io/flutter_vet_app/
-- Future domain: yoshivetcare.com (owned by the vet; landing page lives at https://yoshivetcare.com/en/).
-  Moving the app there means updating: Vite base, OAuth JS origins + authorized domains, Firebase Auth
-  authorized domains, `APP_URL` in `functions/src/gcal/sync.ts`, the privacy-page link on the consent
-  screen, and keeping the old GitHub Pages URL redirecting so already-printed QR tags (`/t/:petId`) still work.
+- Firebase Hosting site `vettempo-app` (project vetplus-digital, deploy target `app`):
+  `npm run deploy` (root) builds with base `/` (Firebase config from `apps/web-react/.env.local`)
+  and runs `firebase deploy --only hosting:app`.
+- Live URL: https://vettempo-app.web.app
+- Cache headers (firebase.json): `/index.html` + `*.html` are `no-cache` (new releases reach open
+  tabs immediately — no stale JS), hashed `/assets/**` is `immutable` for a year, `/brand/**` and
+  icons get 1 day.
+- GitHub Pages (https://ferrodude.github.io/flutter_vet_app/) is now only a redirect stub that
+  forwards to the app (keeps already-printed QR tags `/t/:petId` working). Publish it once with
+  `npm run deploy:gh-redirect`; edit `TARGET` in `scripts/gh-pages-redirect/index.html` to flip it.
+- Future custom domain: app.vettempo.com. Checklist when wiring it up: Firebase Hosting custom
+  domain + DNS, Firebase Auth authorized domains, Google OAuth JS origins + authorized domains,
+  `APP_URL` in `functions/src/gcal/sync.ts`, and `VITE_TAG_BASE_URL` (QR tags) if tags should point
+  at the landing domain.
 - Router uses `basename={import.meta.env.BASE_URL}`; never hardcode `/` for asset or SW paths.
 
 ## Accounts

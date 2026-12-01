@@ -1,5 +1,12 @@
 {
   "projects": {
     "default": "vetplus-digital"
+  },
+  "targets": {
+    "vetplus-digital": {
+      "hosting": {
+        "app": ["vettempo-app"]
+      }
+    }
   }
 }

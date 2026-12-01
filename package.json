@@ -14,7 +14,8 @@
     "test:rules": "npm run test:rules --workspace @vetplus/web",
     "create-vet": "node scripts/create-vet.mjs",
     "create-clinic": "node scripts/create-clinic.mjs",
-    "deploy": "npm run deploy --workspace @vetplus/web"
+    "deploy": "npm run build && firebase deploy --only hosting:app --project vetplus-digital",
+    "deploy:gh-redirect": "gh-pages -d scripts/gh-pages-redirect --nojekyll -m \"Redirect to Firebase Hosting\""
   },
   "devDependencies": {
     "firebase-admin": "~14.4.0"
