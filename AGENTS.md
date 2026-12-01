@@ -43,17 +43,20 @@ The old Flutter app (and its Cloud Functions) is archived on the `archive/mobile
 - Firebase Hosting site `vettempo-app` (project vetplus-digital, deploy target `app`):
   `npm run deploy` (root) builds with base `/` (Firebase config from `apps/web-react/.env.local`)
   and runs `firebase deploy --only hosting:app`.
-- Live URL: https://vettempo-app.web.app
+- Live URL: https://app.vettempo.com (`https://vettempo-app.web.app` still works as the Firebase
+  default domain).
 - Cache headers (firebase.json): `/index.html` + `*.html` are `no-cache` (new releases reach open
   tabs immediately — no stale JS), hashed `/assets/**` is `immutable` for a year, `/brand/**` and
   icons get 1 day.
 - GitHub Pages (https://ferrodude.github.io/flutter_vet_app/) is now only a redirect stub that
-  forwards to the app (keeps already-printed QR tags `/t/:petId` working). Publish it once with
-  `npm run deploy:gh-redirect`; edit `TARGET` in `scripts/gh-pages-redirect/index.html` to flip it.
-- Future custom domain: app.vettempo.com. Checklist when wiring it up: Firebase Hosting custom
-  domain + DNS, Firebase Auth authorized domains, Google OAuth JS origins + authorized domains,
-  `APP_URL` in `functions/src/gcal/sync.ts`, and `VITE_TAG_BASE_URL` (QR tags) if tags should point
-  at the landing domain.
+  forwards to app.vettempo.com (keeps already-printed QR tags `/t/:petId` working). Publish it
+  once with `npm run deploy:gh-redirect`; edit `TARGET` in `scripts/gh-pages-redirect/index.html`
+  to flip it.
+- Custom domain app.vettempo.com (DNS at my.dominios.pt: CNAME app → vettempo-app.web.app). If the
+  domain/subdomain ever changes, update: Firebase Hosting custom domain + DNS, Firebase Auth
+  authorized domains, Google OAuth JS origins, `APP_URL` in `functions/src/gcal/sync.ts`, `TARGET`
+  in `scripts/gh-pages-redirect/*.html`, and `VITE_TAG_BASE_URL` (QR tags, defaults to the app
+  origin).
 - Router uses `basename={import.meta.env.BASE_URL}`; never hardcode `/` for asset or SW paths.
 
 ## Accounts

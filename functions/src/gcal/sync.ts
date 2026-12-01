@@ -5,7 +5,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { buildGoogleEvent, googleEventId, syncHash, type EventDoc } from './event.js';
 import { deleteEvent, upsertEvent } from './google.js';
 
-export const APP_URL = 'https://ferrodude.github.io/flutter_vet_app/agenda';
+export const APP_URL = 'https://app.vettempo.com/agenda';
 
 export interface SyncCtx {
   vetId: string;
