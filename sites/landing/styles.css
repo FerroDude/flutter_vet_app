@@ -187,28 +187,35 @@ a {
   width: 100%;
   overflow: hidden;
   align-self: end;
+  --beat-x: 24px;
 }
 
-.pulse svg {
+@media (min-width: 640px) {
+  .pulse {
+    --beat-x: calc(max(0px, (100% - 1080px) / 2) + 48px);
+  }
+}
+
+.pulse .seg {
   position: absolute;
-  inset: 0;
-  height: 100%;
+  top: 0;
+  height: 96px;
   display: block;
 }
 
-.pulse .pulse-flat {
-  width: 100%;
+.pulse .seg-left {
+  left: 0;
+  width: var(--beat-x);
 }
 
-.pulse .pulse-beat {
-  left: 20%;
+.pulse .seg-beat {
+  left: var(--beat-x);
   width: 200px;
 }
 
-@media (max-width: 639px) {
-  .pulse .pulse-beat {
-    left: 24px;
-  }
+.pulse .seg-right {
+  left: calc(var(--beat-x) + 200px);
+  width: calc(100% - var(--beat-x) - 200px);
 }
 
 .pulse line,
@@ -218,9 +225,16 @@ a {
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: pulse-draw 1.4s cubic-bezier(0.23, 1, 0.32, 1) 0.15s forwards;
+}
+
+/* One continuous left→right sweep: left flat (clip reveal), the beat
+   (dash draw, never stretched so pathLength is exact), then the right
+   flat (clip reveal). fill-mode: both keeps each piece hidden until its
+   turn and drawn afterwards. */
+@keyframes pulse-reveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes pulse-draw {
@@ -229,9 +243,30 @@ a {
   }
 }
 
+.pulse .seg-left {
+  clip-path: inset(0 100% 0 0);
+  animation: pulse-reveal 0.45s linear 0.15s both;
+}
+
+.pulse .seg-beat path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pulse-draw 0.35s linear 0.6s both;
+}
+
+.pulse .seg-right {
+  clip-path: inset(0 100% 0 0);
+  animation: pulse-reveal 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.95s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pulse line,
-  .pulse path {
+  .pulse .seg-left,
+  .pulse .seg-right {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+  }
+
+  .pulse .seg-beat path {
     animation: none;
     stroke-dashoffset: 0;
   }
