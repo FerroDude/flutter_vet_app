@@ -52,6 +52,10 @@ The old Flutter app (and its Cloud Functions) is archived on the `archive/mobile
   forwards to app.vettempo.com (keeps already-printed QR tags `/t/:petId` working). Publish it
   once with `npm run deploy:gh-redirect`; edit `TARGET` in `scripts/gh-pages-redirect/index.html`
   to flip it.
+- Landing site: Firebase Hosting site `vettempo-site` (target `landing`), static files in
+  `sites/landing/` (PT + EN coming-soon page, privacy policy, 404). `npm run deploy:landing`.
+  `/t/:id` 302-redirects to `https://app.vettempo.com/t/:id` — future QR tags point here. Domain
+  `vettempo.com` to be attached (DNS pending).
 - Custom domain app.vettempo.com (DNS at my.dominios.pt: CNAME app → vettempo-app.web.app). If the
   domain/subdomain ever changes, update: Firebase Hosting custom domain + DNS, Firebase Auth
   authorized domains, Google OAuth JS origins, `APP_URL` in `functions/src/gcal/sync.ts`, `TARGET`

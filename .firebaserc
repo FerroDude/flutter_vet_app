@@ -5,7 +5,8 @@
   "targets": {
     "vetplus-digital": {
       "hosting": {
-        "app": ["vettempo-app"]
+        "app": ["vettempo-app"],
+        "landing": ["vettempo-site"]
       }
     }
   }

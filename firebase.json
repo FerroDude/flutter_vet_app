@@ -51,6 +51,41 @@
           "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
         }
       ]
+    },
+    {
+      "target": "landing",
+      "public": "sites/landing",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "cleanUrls": false,
+      "redirects": [
+        {
+          "source": "/t/:id",
+          "destination": "https://app.vettempo.com/t/:id",
+          "type": 302
+        }
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        },
+        {
+          "source": "/brand/**",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+        },
+        {
+          "source": "**/*.png",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+        },
+        {
+          "source": "/styles.css",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+        }
+      ]
     }
   ],
   "emulators": {
