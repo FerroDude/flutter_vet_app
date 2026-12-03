@@ -20,6 +20,13 @@
       "public": "apps/web-react/dist",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
       "cleanUrls": false,
+      "redirects": [
+        {
+          "source": "/privacidade.html",
+          "destination": "https://vettempo.com/privacidade.html",
+          "type": 301
+        }
+      ],
       "rewrites": [
         { "source": "**", "destination": "/index.html" }
       ],

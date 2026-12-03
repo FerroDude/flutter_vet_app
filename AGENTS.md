@@ -54,13 +54,16 @@ The old Flutter app (and its Cloud Functions) is archived on the `archive/mobile
   to flip it.
 - Landing site: Firebase Hosting site `vettempo-site` (target `landing`), static files in
   `sites/landing/` (PT + EN coming-soon page, privacy policy, 404). `npm run deploy:landing`.
-  `/t/:id` 302-redirects to `https://app.vettempo.com/t/:id` — future QR tags point here. Domain
-  `vettempo.com` to be attached (DNS pending).
+  `/t/:id` 302-redirects to `https://app.vettempo.com/t/:id` — QR tags point here.
+  Live on vettempo.com (DNS at my.dominios.pt: A @ → 199.36.158.100, TXT `hosting-site=vettempo-site`);
+  www.vettempo.com CNAME → vettempo-site.web.app, Firebase redirects it to the apex. The
+  *.web.app/*.firebaseapp.com fallback hosts JS-redirect to vettempo.com. The app's
+  `/privacidade.html` 301s to the landing policy.
 - Custom domain app.vettempo.com (DNS at my.dominios.pt: CNAME app → vettempo-app.web.app). If the
   domain/subdomain ever changes, update: Firebase Hosting custom domain + DNS, Firebase Auth
   authorized domains, Google OAuth JS origins, `APP_URL` in `functions/src/gcal/sync.ts`, `TARGET`
-  in `scripts/gh-pages-redirect/*.html`, and `VITE_TAG_BASE_URL` (QR tags, defaults to the app
-  origin).
+  in `scripts/gh-pages-redirect/*.html`, and `VITE_TAG_BASE_URL` (QR tags — set to
+  https://vettempo.com in `apps/web-react/.env.production`).
 - Router uses `basename={import.meta.env.BASE_URL}`; never hardcode `/` for asset or SW paths.
 
 ## Accounts
