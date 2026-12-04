@@ -5,9 +5,9 @@ import { useActiveClinic } from '@/app/ClinicProvider';
 import { useClinicRooms } from '@/lib/chatService';
 import { useClients } from '@/lib/useClients';
 import { matchesQuery } from '@/lib/textMatch';
-import { sameDay, shortDateFmt, timeFmt } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { Conversation } from '@/features/chat/Conversation';
+import { RoomListItem } from '@/features/chat/RoomListItem';
 import { useSelectedChatRoom } from '@/features/chat/useSelectedChatRoom';
 import { CHAT_PAGE_HEIGHT } from '@/features/chat/chatLayout';
 import { t } from '@/i18n';
@@ -67,31 +67,17 @@ export function VetChatPage() {
               <ul className="divide-y divide-border">
                 {pool.map((r) => (
                   <li key={r.id}>
-                    <button
-                      type="button"
+                    <RoomListItem
+                      title={nameOf(r.petOwnerId, r.petOwnerName) || t('common.client')}
+                      preview={`${t('chat.anyVet')} · ${r.lastMessage?.content || t('chat.noMessages')}`}
+                      unread={r.unreadCounts.pool ?? 0}
+                      selected={r.id === selectedId}
+                      avatarLetter={(nameOf(r.petOwnerId, r.petOwnerName) || '?')
+                        .charAt(0)
+                        .toUpperCase()}
+                      avatarTone="muted"
                       onClick={() => setSelectedId(r.id)}
-                      className={cn(
-                        'flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary',
-                        r.id === selectedId && 'bg-secondary',
-                      )}
-                    >
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary font-semibold text-muted-foreground">
-                        {(nameOf(r.petOwnerId, r.petOwnerName) || '?').charAt(0).toUpperCase()}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="truncate font-medium text-foreground">
-                          {nameOf(r.petOwnerId, r.petOwnerName) || t('common.client')}
-                        </span>
-                        <span className="block truncate text-xs text-muted-foreground">
-                          {t('chat.anyVet')} · {r.lastMessage?.content || t('chat.noMessages')}
-                        </span>
-                      </span>
-                      {(r.unreadCounts.pool ?? 0) > 0 && (
-                        <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">
-                          {r.unreadCounts.pool}
-                        </span>
-                      )}
-                    </button>
+                    />
                   </li>
                 ))}
               </ul>
@@ -107,43 +93,21 @@ export function VetChatPage() {
             </p>
           ) : (
             <ul className="divide-y divide-border">
-              {shown.map((r) => {
-                const unread = r.unreadCounts[uid] ?? 0;
-                return (
-                  <li key={r.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedId(r.id)}
-                      className={cn(
-                        'flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary',
-                        r.id === selectedId && 'bg-secondary',
-                      )}
-                    >
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-light font-semibold text-primary">
-                        {(nameOf(r.petOwnerId, r.petOwnerName) || '?').charAt(0).toUpperCase()}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center justify-between gap-2">
-                          <span className="truncate font-medium text-foreground">{nameOf(r.petOwnerId, r.petOwnerName) || t('common.client')}</span>
-                          <span className="shrink-0 text-[11px] text-muted-foreground">
-                            {(sameDay(r.updatedAt, new Date()) ? timeFmt : shortDateFmt).format(r.updatedAt)}
-                          </span>
-                        </span>
-                        <span className="flex items-center justify-between gap-2">
-                          <span className="truncate text-xs text-muted-foreground">
-                            {r.lastMessage?.content || t('chat.noMessages')}
-                          </span>
-                          {unread > 0 && (
-                            <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">
-                              {unread}
-                            </span>
-                          )}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
+              {shown.map((r) => (
+                <li key={r.id}>
+                  <RoomListItem
+                    title={nameOf(r.petOwnerId, r.petOwnerName) || t('common.client')}
+                    preview={r.lastMessage?.content || t('chat.noMessages')}
+                    time={r.updatedAt}
+                    unread={r.unreadCounts[uid] ?? 0}
+                    selected={r.id === selectedId}
+                    avatarLetter={(nameOf(r.petOwnerId, r.petOwnerName) || '?')
+                      .charAt(0)
+                      .toUpperCase()}
+                    onClick={() => setSelectedId(r.id)}
+                  />
+                </li>
+              ))}
             </ul>
           )}
         </aside>

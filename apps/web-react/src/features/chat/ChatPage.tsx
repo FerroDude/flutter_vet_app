@@ -1,16 +1,18 @@
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { MessageCircle, Plus } from 'lucide-react';
+import { ArrowLeft, MessageCircle, Plus } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
 import { useActiveClinic } from '@/app/ClinicProvider';
 import { useRooms, createPoolRoom, createDirectedRoom } from '@/lib/chatService';
 import { clientLabel } from '@/lib/clientService';
+import { cn } from '@/lib/cn';
 import { errorMessage } from '@/lib/format';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { Conversation } from './Conversation';
+import { RoomListItem } from './RoomListItem';
 import { useSelectedChatRoom } from './useSelectedChatRoom';
 import { CHAT_PAGE_HEIGHT } from './chatLayout';
 import { t } from '@/i18n';
@@ -119,7 +121,12 @@ export function ChatPage() {
     <div className={CHAT_PAGE_HEIGHT}>
       <div className="flex min-h-0 flex-1 overflow-hidden rounded-(--radius-lg) border border-border bg-card">
         {rooms.length > 1 && (
-          <aside className="w-full shrink-0 overflow-y-auto md:block md:w-72 md:border-r md:border-border">
+          <aside
+            className={cn(
+              'w-full shrink-0 overflow-y-auto border-border md:block md:w-72 md:border-r',
+              open ? 'hidden' : 'block',
+            )}
+          >
             {canPickVet && (
               <div className="border-b border-border p-2">
                 <button
@@ -134,28 +141,31 @@ export function ChatPage() {
             <ul className="divide-y divide-border">
               {rooms.map((r) => (
                 <li key={r.id}>
-                  <button
-                    type="button"
+                  <RoomListItem
+                    title={r.vetName || t('chat.waitingVet')}
+                    preview={r.lastMessage?.content || t('chat.noMessages')}
+                    time={r.updatedAt}
+                    unread={r.unreadCounts[uid] ?? 0}
+                    selected={r.id === open}
                     onClick={() => setSelectedId(r.id)}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium text-foreground">
-                        {r.vetName || t('chat.waitingVet')}
-                      </span>
-                      <span className="block truncate text-xs text-muted-foreground">
-                        {r.lastMessage?.content || t('chat.noMessages')}
-                      </span>
-                    </span>
-                  </button>
+                  />
                 </li>
               ))}
             </ul>
           </aside>
         )}
-        <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <section className={cn('min-h-0 min-w-0 flex-1 flex-col md:flex', open ? 'flex' : 'hidden')}>
           {open ? (
             <>
+              {rooms.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(null)}
+                  className="flex items-center gap-1.5 border-b border-border px-4 py-2 text-sm text-muted-foreground md:hidden"
+                >
+                  <ArrowLeft size={16} /> {t('chat.rooms')}
+                </button>
+              )}
               {canPickVet && rooms.length === 1 && (
                 <div className="flex h-12 shrink-0 items-center justify-end border-b border-border px-3">
                   <Button variant="outline" size="sm" onClick={newConversation}>

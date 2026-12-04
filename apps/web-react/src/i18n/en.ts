@@ -202,6 +202,8 @@ export const en: Record<TKey, string> = {
   'chat.empty.title': 'No conversation yet',
   'chat.empty.body': 'The conversation appears when your vet adds you as a client.',
   'chat.rooms': 'Conversations',
+  'chat.unreadA11y.one': '{count} new message',
+  'chat.unreadA11y.other': '{count} new messages',
   'chat.noRooms': 'No conversations.',
   'chat.searchName': 'Search by name',
   'chat.noResults': 'No results.',

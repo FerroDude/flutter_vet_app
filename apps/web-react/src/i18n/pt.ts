@@ -201,6 +201,8 @@ export const pt = {
   'chat.empty.title': 'Ainda sem conversa',
   'chat.empty.body': 'A conversa aparece quando a veterinária o adicionar como cliente.',
   'chat.rooms': 'Conversas',
+  'chat.unreadA11y.one': '{count} mensagem nova',
+  'chat.unreadA11y.other': '{count} mensagens novas',
   'chat.noRooms': 'Sem conversas.',
   'chat.searchName': 'Pesquisar por nome',
   'chat.noResults': 'Sem resultados.',
