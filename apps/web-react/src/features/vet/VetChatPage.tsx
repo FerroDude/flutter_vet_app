@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Inbox, Search } from 'lucide-react';
+import { Inbox, Search } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
 import { useActiveClinic } from '@/app/ClinicProvider';
 import { useClinicRooms } from '@/lib/chatService';
@@ -35,7 +35,7 @@ export function VetChatPage() {
 
   return (
     <div className={CHAT_PAGE_HEIGHT}>
-      <div className="flex min-h-0 flex-1 overflow-hidden rounded-(--radius-lg) border border-border bg-card">
+      <div className="flex min-h-0 flex-1 overflow-hidden rounded-none border-0 border-border bg-card lg:rounded-(--radius-lg) lg:border">
         <aside
           className={cn(
             'w-full shrink-0 overflow-y-auto border-border md:block md:w-80 md:border-r',
@@ -115,15 +115,8 @@ export function VetChatPage() {
         <section className={cn('min-w-0 flex-1 md:block', selectedId ? 'block' : 'hidden')}>
           {selectedId ? (
             <div className="flex h-full flex-col">
-              <button
-                type="button"
-                onClick={() => setSelectedId(null)}
-                className="flex items-center gap-1.5 border-b border-border px-4 py-2 text-sm text-muted-foreground md:hidden"
-              >
-                <ArrowLeft size={16} /> {t('chat.rooms')}
-              </button>
               <div className="min-h-0 flex-1">
-                <Conversation roomId={selectedId} />
+                <Conversation roomId={selectedId} onBack={() => setSelectedId(null)} />
               </div>
             </div>
           ) : (

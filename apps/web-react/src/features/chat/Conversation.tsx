@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
-import { Send, Paperclip, Mic, Square, ChevronDown, X } from 'lucide-react';
+import { Send, Paperclip, Mic, Square, ChevronDown, X, ArrowLeft } from 'lucide-react';
 import { type ChatMessage, type ChatRoom, MessageType } from '@vetplus/shared';
 import { useAuth } from '@/auth/AuthProvider';
 import { useDoc, useCollection } from '@/lib/useFirestore';
@@ -46,7 +46,15 @@ function fmtDuration(sec: number): string {
   return `${m}:${`${s}`.padStart(2, '0')}`;
 }
 
-export function Conversation({ roomId }: { roomId: string }) {
+export function Conversation({
+  roomId,
+  onBack,
+  actions,
+}: {
+  roomId: string;
+  onBack?: () => void;
+  actions?: ReactNode;
+}) {
   const { firebaseUser, profile, role } = useAuth();
   const uid = firebaseUser?.uid ?? '';
   const senderRole = role === 'vet' ? 'vet' : 'pet_owner';
@@ -300,13 +308,23 @@ export function Conversation({ roomId }: { roomId: string }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {/* Header */}
-      <div className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-3">
-        <div className="min-w-0 flex-1 basis-48">
-          <p className="truncate font-display text-lg font-bold text-foreground">
+      {/* Header — one compact row on mobile, roomier from md up */}
+      <div className="flex items-center gap-1 border-b border-border px-1.5 py-1 md:gap-3 md:px-5 md:py-3">
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label={t('chat.rooms')}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
+          >
+            <ArrowLeft size={20} />
+          </button>
+        )}
+        <div className="min-w-0 flex-1 px-1.5 md:px-0">
+          <p className="truncate font-display text-base font-semibold text-foreground md:text-lg md:font-bold">
             {otherName || room?.topic || t('chat.conversation')}
           </p>
-          <p className="truncate text-xs text-muted-foreground">
+          <p className="hidden truncate text-xs text-muted-foreground md:block">
             {iAmVet ? t('common.client') : t('chat.yourVet')}
           </p>
         </div>
@@ -314,11 +332,12 @@ export function Conversation({ roomId }: { roomId: string }) {
           <button
             type="button"
             onClick={() => void passToClinic()}
-            className="ml-auto shrink-0 rounded-(--radius-md) px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+            className="ml-auto min-h-11 shrink-0 rounded-(--radius-md) px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground md:min-h-0"
           >
             {t('chat.pass')}
           </button>
         )}
+        {actions}
       </div>
 
       {/* Messages */}

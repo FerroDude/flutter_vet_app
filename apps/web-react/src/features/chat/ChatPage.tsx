@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, MessageCircle, Plus } from 'lucide-react';
+import { MessageCircle, Plus } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
 import { useActiveClinic } from '@/app/ClinicProvider';
 import { useRooms, createPoolRoom, createDirectedRoom } from '@/lib/chatService';
@@ -119,7 +119,7 @@ export function ChatPage() {
 
   return (
     <div className={CHAT_PAGE_HEIGHT}>
-      <div className="flex min-h-0 flex-1 overflow-hidden rounded-(--radius-lg) border border-border bg-card">
+      <div className="flex min-h-0 flex-1 overflow-hidden rounded-none border-0 border-border bg-card lg:rounded-(--radius-lg) lg:border">
         {rooms.length > 1 && (
           <aside
             className={cn(
@@ -156,27 +156,26 @@ export function ChatPage() {
         )}
         <section className={cn('min-h-0 min-w-0 flex-1 flex-col md:flex', open ? 'flex' : 'hidden')}>
           {open ? (
-            <>
-              {rooms.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(null)}
-                  className="flex items-center gap-1.5 border-b border-border px-4 py-2 text-sm text-muted-foreground md:hidden"
-                >
-                  <ArrowLeft size={16} /> {t('chat.rooms')}
-                </button>
-              )}
-              {canPickVet && rooms.length === 1 && (
-                <div className="flex h-12 shrink-0 items-center justify-end border-b border-border px-3">
-                  <Button variant="outline" size="sm" onClick={newConversation}>
-                    <Plus size={15} /> {t('chat.new')}
-                  </Button>
-                </div>
-              )}
-              <div className="min-h-0 flex-1">
-                <Conversation roomId={open} />
-              </div>
-            </>
+            <div className="min-h-0 flex-1">
+              <Conversation
+                roomId={open}
+                onBack={rooms.length > 1 ? () => setSelectedId(null) : undefined}
+                actions={
+                  canPickVet && rooms.length === 1 ? (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      aria-label={t('chat.new')}
+                      className="h-11 min-w-11 px-3 md:h-9"
+                      onClick={newConversation}
+                    >
+                      <Plus size={16} aria-hidden />
+                      <span className="hidden sm:inline">{t('chat.new')}</span>
+                    </Button>
+                  ) : undefined
+                }
+              />
+            </div>
           ) : (
             <div className="hidden h-full items-center justify-center p-10 text-sm text-muted-foreground md:flex">
               {t('chat.pickRoom')}

@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { ExternalLink, LogOut, type LucideIcon } from 'lucide-react';
 import { ClinicLogo, VetTempoLogo } from '@/components/ui/Logo';
@@ -63,8 +63,30 @@ export function AppLayout({
   onSignOut,
   children,
 }: AppLayoutProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const topbarRef = useRef<HTMLElement>(null);
+  const bottomnavRef = useRef<HTMLElement>(null);
+
+  // Publish the real top-bar/bottom-nav heights (the nav grows with
+  // env(safe-area-inset-bottom)) so full-bleed pages can size to the space
+  // between them. Both are hidden at lg+ — the vars read 0 there and the
+  // desktop sizing rule doesn't use them.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const set = () => {
+      root.style.setProperty('--app-topbar-h', `${topbarRef.current?.offsetHeight ?? 0}px`);
+      root.style.setProperty('--app-bottomnav-h', `${bottomnavRef.current?.offsetHeight ?? 0}px`);
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    if (topbarRef.current) ro.observe(topbarRef.current);
+    if (bottomnavRef.current) ro.observe(bottomnavRef.current);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[260px_1fr]">
+    <div ref={rootRef} className="min-h-dvh bg-background lg:grid lg:grid-cols-[260px_1fr]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-(--radius-md) focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-(--shadow-md)"
@@ -118,7 +140,10 @@ export function AppLayout({
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/80 px-4 py-3 backdrop-blur lg:hidden">
+      <header
+        ref={topbarRef}
+        className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-card/80 px-4 py-3 backdrop-blur lg:hidden"
+      >
         {mobileClinicSwitcher ?? (
           <ClinicLogo
             src={clinic.logoWideUrl}
@@ -162,6 +187,7 @@ export function AppLayout({
 
         {/* Mobile bottom nav */}
         <nav
+          ref={bottomnavRef}
           aria-label={t('nav.main')}
           className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border bg-card/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur lg:hidden"
         >
