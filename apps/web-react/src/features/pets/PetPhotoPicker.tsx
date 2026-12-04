@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PawPrint } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { Spinner } from '@/components/Spinner';
 import { PhotoCropDialog } from './PhotoCropDialog';
 import { t } from '@/i18n';
 
@@ -10,14 +11,14 @@ interface PetPhotoPickerProps {
   name: string;
   onPick: (b: Blob) => void;
   onRemove: () => void;
-  /** Fires when the crop dialog is cancelled (also when the image fails to open). */
-  onPickCancel?: () => void;
+  /** A save is in flight: spinner over the preview, controls disabled. */
+  busy?: boolean;
   disabled?: boolean;
 }
 
 /** Round photo preview + pick/remove controls for the pet form. Picking a file
  *  opens the crop dialog so the owner chooses the visible square. */
-export function PetPhotoPicker({ photoUrl, photo, name, onPick, onRemove, onPickCancel, disabled }: PetPhotoPickerProps) {
+export function PetPhotoPicker({ photoUrl, photo, name, onPick, onRemove, busy, disabled }: PetPhotoPickerProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<File | null>(null);
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
@@ -36,7 +37,7 @@ export function PetPhotoPicker({ photoUrl, photo, name, onPick, onRemove, onPick
 
   return (
     <div className="flex items-center gap-4">
-      <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-light">
+      <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-light">
         {src ? (
           <img src={src} alt={name} className="h-full w-full object-cover" />
         ) : name.trim() ? (
@@ -46,13 +47,18 @@ export function PetPhotoPicker({ photoUrl, photo, name, onPick, onRemove, onPick
         ) : (
           <PawPrint size={32} className="text-primary/70" />
         )}
+        {busy && (
+          <div className="absolute inset-0 grid place-items-center bg-foreground/40">
+            <Spinner size={22} />
+          </div>
+        )}
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" disabled={disabled} onClick={() => inputRef.current?.click()}>
+        <Button type="button" variant="outline" disabled={disabled || busy} onClick={() => inputRef.current?.click()}>
           {src ? t('pets.changePhoto') : t('pets.pickPhoto')}
         </Button>
         {src && (
-          <Button type="button" variant="ghost" disabled={disabled} onClick={onRemove}>
+          <Button type="button" variant="ghost" disabled={disabled || busy} onClick={onRemove}>
             {t('common.remove')}
           </Button>
         )}
@@ -70,10 +76,7 @@ export function PetPhotoPicker({ photoUrl, photo, name, onPick, onRemove, onPick
       />
       <PhotoCropDialog
         file={pending}
-        onCancel={() => {
-          setPending(null);
-          onPickCancel?.();
-        }}
+        onCancel={() => setPending(null)}
         onConfirm={(blob) => {
           setPending(null);
           onPick(blob);

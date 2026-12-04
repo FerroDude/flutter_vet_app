@@ -89,7 +89,7 @@ export function PetForm() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [photoBlob, setPhotoBlob] = useState<Blob | null>(null);
-  const [removePhoto, setRemovePhoto] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
   const confirm = useConfirm();
   useEffect(() => {
     if (isEdit && existing && !hydrated) {
@@ -132,15 +132,15 @@ export function PetForm() {
       const id = isEdit ? petId! : await addPet(uid, fields);
       if (isEdit) await updatePet(uid, id, fields);
 
+      // Photo changes autosave in edit mode; only a new pet's first photo is
+      // deferred to "Adicionar" (no pet doc exists to upload against).
       let photoError: string | null = null;
-      if (photoBlob) {
+      if (!isEdit && photoBlob) {
         try {
           await uploadPetPhoto(uid, id, photoBlob);
         } catch (e) {
           photoError = errorMessage(e);
         }
-      } else if (removePhoto) {
-        await removePetPhoto(uid, id);
       }
 
       // Keep the public QR tag fresh (owner only; vet edits never touch tags).
@@ -187,30 +187,63 @@ export function PetForm() {
             <CardBody className="space-y-4">
               <p className="text-sm font-semibold text-foreground">{t('pets.photo')}</p>
               <PetPhotoPicker
-                photoUrl={removePhoto ? null : (existing?.photoUrl ?? null)}
+                photoUrl={existing?.photoUrl ?? null}
                 photo={photoBlob}
                 name={watch('name') || existing?.name || ''}
-                disabled={isSubmitting}
+                disabled={isSubmitting || photoBusy}
+                busy={photoBusy}
                 onPick={(b) => {
-                  setPhotoBlob(b);
-                  setRemovePhoto(false);
-                }}
-                onPickCancel={() => setRemovePhoto(false)}
-                onRemove={() => {
-                  if (existing?.photoUrl && !photoBlob) {
-                    void confirm({
-                      title: t('pets.removePhotoTitle'),
-                      description: t('pets.removePhotoDesc'),
-                      confirmLabel: t('common.remove'),
-                      danger: true,
-                    }).then((ok) => {
-                      if (ok) setRemovePhoto(true);
-                    });
+                  if (!isEdit) {
+                    setPhotoBlob(b);
                     return;
                   }
-                  setPhotoBlob(null);
+                  // Edit mode autosaves: owners often leave without pressing
+                  // "Guardar", silently losing the photo change.
+                  setPhotoBlob(b);
+                  setPhotoBusy(true);
+                  void (async () => {
+                    try {
+                      await uploadPetPhoto(uid, petId!, b);
+                      void refreshPetTag(uid, petId!);
+                      toast.success(t('pets.photoSaved'));
+                    } catch (e) {
+                      toast.error(t('pets.photoSaveFailed', { error: errorMessage(e) }));
+                    } finally {
+                      setPhotoBlob(null);
+                      setPhotoBusy(false);
+                    }
+                  })();
+                }}
+                onRemove={() => {
+                  if (!isEdit) {
+                    setPhotoBlob(null);
+                    return;
+                  }
+                  void confirm({
+                    title: t('pets.removePhotoTitle'),
+                    description: t('pets.removePhotoDesc'),
+                    confirmLabel: t('common.remove'),
+                    danger: true,
+                  }).then((ok) => {
+                    if (!ok) return;
+                    setPhotoBusy(true);
+                    void (async () => {
+                      try {
+                        await removePetPhoto(uid, petId!);
+                        void refreshPetTag(uid, petId!);
+                        toast.success(t('pets.photoRemoved'));
+                      } catch (e) {
+                        toast.error(errorMessage(e));
+                      } finally {
+                        setPhotoBusy(false);
+                      }
+                    })();
+                  });
                 }}
               />
+              {!isEdit && (
+                <p className="text-xs text-muted-foreground">{t('pets.photoOnAdd')}</p>
+              )}
             </CardBody>
           </Card>
         )}
@@ -278,17 +311,17 @@ export function PetForm() {
         </Card>
 
         <div className="flex justify-end gap-3">
-          <Button type="button" variant="outline" onClick={() => navigate(-1)}>
+          <Button type="button" variant="outline" disabled={photoBusy} onClick={() => navigate(-1)}>
             {t('common.cancel')}
           </Button>
-          <Button type="submit" loading={isSubmitting}>
+          <Button type="submit" loading={isSubmitting} disabled={photoBusy}>
             {isEdit ? t('common.save') : t('pets.new')}
           </Button>
         </div>
 
         {isEdit && !isVetView && (
           <div className="border-t border-border pt-6">
-            <Button type="button" variant="destructive" onClick={() => setDeleteOpen(true)}>
+            <Button type="button" variant="destructive" disabled={photoBusy} onClick={() => setDeleteOpen(true)}>
               {t('pets.delete')}
             </Button>
           </div>
