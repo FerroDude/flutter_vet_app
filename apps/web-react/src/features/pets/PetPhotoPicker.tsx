@@ -10,12 +10,14 @@ interface PetPhotoPickerProps {
   name: string;
   onPick: (b: Blob) => void;
   onRemove: () => void;
+  /** Fires when the crop dialog is cancelled (also when the image fails to open). */
+  onPickCancel?: () => void;
   disabled?: boolean;
 }
 
 /** Round photo preview + pick/remove controls for the pet form. Picking a file
  *  opens the crop dialog so the owner chooses the visible square. */
-export function PetPhotoPicker({ photoUrl, photo, name, onPick, onRemove, disabled }: PetPhotoPickerProps) {
+export function PetPhotoPicker({ photoUrl, photo, name, onPick, onRemove, onPickCancel, disabled }: PetPhotoPickerProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<File | null>(null);
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
@@ -68,7 +70,10 @@ export function PetPhotoPicker({ photoUrl, photo, name, onPick, onRemove, disabl
       />
       <PhotoCropDialog
         file={pending}
-        onCancel={() => setPending(null)}
+        onCancel={() => {
+          setPending(null);
+          onPickCancel?.();
+        }}
         onConfirm={(blob) => {
           setPending(null);
           onPick(blob);

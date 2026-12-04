@@ -28,6 +28,7 @@ import { Select } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
 import { Card, CardBody } from '@/components/ui/Card';
 import { Dialog } from '@/components/ui/Dialog';
+import { useConfirm } from '@/components/ui/Confirm';
 import { PageSpinner } from '@/components/Spinner';
 
 const schema = z.object({
@@ -89,6 +90,7 @@ export function PetForm() {
   const [deleting, setDeleting] = useState(false);
   const [photoBlob, setPhotoBlob] = useState<Blob | null>(null);
   const [removePhoto, setRemovePhoto] = useState(false);
+  const confirm = useConfirm();
   useEffect(() => {
     if (isEdit && existing && !hydrated) {
       reset({
@@ -193,9 +195,20 @@ export function PetForm() {
                   setPhotoBlob(b);
                   setRemovePhoto(false);
                 }}
+                onPickCancel={() => setRemovePhoto(false)}
                 onRemove={() => {
+                  if (existing?.photoUrl && !photoBlob) {
+                    void confirm({
+                      title: t('pets.removePhotoTitle'),
+                      description: t('pets.removePhotoDesc'),
+                      confirmLabel: t('common.remove'),
+                      danger: true,
+                    }).then((ok) => {
+                      if (ok) setRemovePhoto(true);
+                    });
+                    return;
+                  }
                   setPhotoBlob(null);
-                  if (existing?.photoUrl) setRemovePhoto(true);
                 }}
               />
             </CardBody>

@@ -4,7 +4,10 @@ import { QRCodeCanvas } from 'qrcode.react';
 import { Download, Printer } from 'lucide-react';
 import { Dialog } from '@/components/ui/Dialog';
 import { Button } from '@/components/ui/Button';
+import { TextField } from '@/components/ui/TextField';
+import { useAuth } from '@/auth/AuthProvider';
 import { getPetTag, syncPetTag, ensurePetTagAsVet } from '@/lib/petTagService';
+import { PHONE_RE } from '@/lib/contact';
 import { errorMessage } from '@/lib/format';
 import { type Pet } from '@/lib/petService';
 import { t } from '@/i18n';
@@ -32,6 +35,10 @@ export function PetTagDialog({ open, onClose, uid, pet, ownerView, ownerName = '
   const url = `${base}/t/${pet.id}`;
   const [showContact, setShowContact] = useState(false);
   const qrRef = useRef<HTMLDivElement>(null);
+  const { updateProfile } = useAuth();
+  const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  const [phoneBusy, setPhoneBusy] = useState(false);
 
   const sync = async (show: boolean) => {
     try {
@@ -71,6 +78,25 @@ export function PetTagDialog({ open, onClose, uid, pet, ownerView, ownerName = '
     void sync(show);
   };
 
+  const savePhone = async () => {
+    const v = phone.trim();
+    if (!v || phoneBusy) return;
+    if (!PHONE_RE.test(v)) {
+      setPhoneError(t('tag.phoneInvalid'));
+      return;
+    }
+    setPhoneError('');
+    setPhoneBusy(true);
+    try {
+      await updateProfile({ phone: v });
+      toast.success(t('profile.updated'));
+    } catch (e) {
+      toast.error(errorMessage(e));
+    } finally {
+      setPhoneBusy(false);
+    }
+  };
+
   const dataUrl = () =>
     qrRef.current?.querySelector('canvas')?.toDataURL('image/png') ?? null;
 
@@ -107,7 +133,7 @@ export function PetTagDialog({ open, onClose, uid, pet, ownerView, ownerName = '
 
         {ownerView && (
           <>
-            <label className="inline-flex items-center gap-2 self-start text-sm text-muted-foreground">
+            <label className="inline-flex min-h-11 items-center gap-2 self-start py-1 text-sm text-muted-foreground">
               <input
                 type="checkbox"
                 checked={showContact}
@@ -118,7 +144,33 @@ export function PetTagDialog({ open, onClose, uid, pet, ownerView, ownerName = '
               {t('tag.showContact')}
             </label>
             {!ownerPhone && (
-              <p className="-mt-2 self-start text-xs text-muted-foreground">{t('tag.noPhone')}</p>
+              <div className="w-full space-y-2 self-start">
+                <p className="text-xs text-muted-foreground">{t('tag.noPhone')}</p>
+                <div className="flex items-end gap-2">
+                  <div className="min-w-0 flex-1">
+                    <TextField
+                      label={t('common.phone')}
+                      type="tel"
+                      autoComplete="tel"
+                      value={phone}
+                      error={phoneError || undefined}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        setPhoneError('');
+                      }}
+                    />
+                  </div>
+                  <Button
+                    size="sm"
+                    className="h-11"
+                    loading={phoneBusy}
+                    disabled={!phone.trim()}
+                    onClick={() => void savePhone()}
+                  >
+                    {t('common.save')}
+                  </Button>
+                </div>
+              </div>
             )}
           </>
         )}
