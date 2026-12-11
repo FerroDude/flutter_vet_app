@@ -4,12 +4,22 @@
     <meta charset="utf-8" />
     <script>if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname))location.replace('https://vettempo.com'+location.pathname+location.search+location.hash)</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>VetTempo | Brevemente</title>
+    <title>VetTempo | A app do seu animal e da sua clínica veterinária</title>
     <link rel="canonical" href="https://vettempo.com/" />
     <meta
       name="description"
-      content="A VetTempo junta a clínica veterinária e os tutores no mesmo sítio: marcações, mensagens e a ficha de cada animal."
+      content="Medicação, consultas, mensagens com o veterinário e uma etiqueta QR para o caso de se perder. Tudo sobre o seu animal num só sítio, ligado à sua clínica."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="VetTempo | A app do seu animal e da sua clínica veterinária" />
+    <meta
+      property="og:description"
+      content="Medicação, consultas, mensagens com o veterinário e uma etiqueta QR para o caso de se perder. Tudo sobre o seu animal num só sítio, ligado à sua clínica."
+    />
+    <meta property="og:url" content="https://vettempo.com/" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:image" content="https://vettempo.com/brand/vettempo-icon-512.png" />
+    <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#0E7C72" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -22,26 +32,112 @@
     <link rel="alternate" hreflang="pt-PT" href="https://vettempo.com/" />
     <link rel="alternate" hreflang="en" href="https://vettempo.com/en/" />
     <link rel="alternate" hreflang="x-default" href="https://vettempo.com/" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/home.css" />
   </head>
   <body>
+    <!-- Signup URL, used by every "Criar conta" link on this page: https://app.vettempo.com/?signup=1 -->
     <a class="skip" href="#main">Saltar para o conteúdo</a>
-    <div class="page">
-      <header class="site-header container">
-        <img class="logo" src="/brand/vettempo-logo.png" alt="VetTempo" />
+
+    <header class="site-header container">
+      <a href="/" aria-label="VetTempo — página inicial" class="logo-link">
+        <img class="logo" src="/brand/vettempo-logo.png" alt="VetTempo" width="1200" height="243" />
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#dia">Como funciona</a>
+        <a href="#etiqueta">Etiqueta QR</a>
+        <a href="#perguntas">Perguntas</a>
+      </nav>
+      <div class="header-right">
         <a class="lang-switch" lang="en" hreflang="en" href="/en/">English</a>
-      </header>
-      <main id="main" class="hero container">
-        <h1>Brevemente.</h1>
-        <p class="lede">
-          A VetTempo junta a clínica veterinária e os tutores no mesmo sítio: marcações,
-          mensagens e a ficha de cada animal.
-        </p>
-        <a class="cta" href="https://app.vettempo.com">Entrar na app</a>
-        <p class="note">
-          Já tem conta numa clínica VetTempo? Entre com o email que a clínica registou.
-        </p>
-      </main>
+        <a class="btn btn-secondary btn-sm" href="https://app.vettempo.com">Entrar</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>
+              A ficha do seu animal, <span class="nw">no seu bolso</span> e
+              <span class="nw">na sua clínica.</span>
+            </h1>
+            <p class="lede">
+              Registe a medicação e cada dose dada, peça consultas, fale com o veterinário por
+              mensagem e imprima uma etiqueta QR para a coleira. Tudo numa app que a sua clínica
+              também usa.
+            </p>
+            <div class="hero-ctas" id="cta-hero">
+              <a class="btn btn-primary" href="https://app.vettempo.com/?signup=1">Criar conta</a>
+              <a class="btn btn-secondary" href="https://app.vettempo.com">Já tenho conta</a>
+            </div>
+            <p class="hero-note">
+              Funciona no browser do telemóvel ou do computador. Não precisa de instalar nada.
+            </p>
+          </div>
+
+          <div class="hero-mock">
+            <div
+              class="phone"
+              role="img"
+              aria-label="Telemóvel com a ficha da Bolota na VetTempo: a medicação de hoje com uma dose tomada e outra por dar, a próxima consulta da vacina anual e uma nota da clínica."
+            >
+              <div class="phone-screen" aria-hidden="true">
+                <div class="pm-pet">
+                  <span class="pm-avatar">B</span>
+                  <span>
+                    <span class="pm-pet-name">Bolota</span><br />
+                    <span class="pm-pet-sub">Beagle, 4 anos</span>
+                  </span>
+                </div>
+
+                <div class="pm-card">
+                  <div class="pm-card-title">Medicação de hoje</div>
+                  <div class="pm-row">
+                    <span class="pm-med">
+                      <span class="pm-row-name">Apoquel 16 mg</span>
+                      <span class="pm-row-time">08:00</span>
+                    </span>
+                    <span class="pm-check"
+                      ><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">
+                        <path
+                          d="M2.5 7.5l3 3 6-6"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        /></svg
+                      >Tomada</span
+                    >
+                  </div>
+                  <div class="pm-row">
+                    <span class="pm-med">
+                      <span class="pm-row-name">Apoquel 16 mg</span>
+                      <span class="pm-row-time">20:00</span>
+                    </span>
+                    <span class="pm-mini-btn">Registar dose</span>
+                  </div>
+                  <div class="pm-card-footer">1 de 2 tomadas hoje</div>
+                </div>
+
+                <div class="pm-card">
+                  <div class="pm-card-title">Próxima consulta</div>
+                  <div class="pm-line">Vacina anual</div>
+                  <div class="pm-sub">Qui, 14 jan, 10:30</div>
+                  <div class="pm-sub">Yoshi Vet Care</div>
+                </div>
+
+                <div class="pm-card">
+                  <div class="pm-card-title">Nota da clínica</div>
+                  <div>Peso ótimo. Voltamos a pesar na vacina.</div>
+                  <div class="pm-note-author">Dra. Marta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div class="pulse" aria-hidden="true">
         <svg class="seg seg-left"><line x1="0" y1="48" x2="100%" y2="48" /></svg>
         <svg class="seg seg-beat" viewBox="0 0 200 96">
@@ -49,10 +145,483 @@
         </svg>
         <svg class="seg seg-right"><line x1="0" y1="48" x2="100%" y2="48" /></svg>
       </div>
-      <footer class="site-footer container">
-        <a href="/privacidade.html">Política de privacidade</a>
-        <span>© 2026 VetTempo</span>
-      </footer>
+
+      <p class="proof container">
+        <svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            d="M79.3 68.8 A40 40 0 1 1 77.9 28.8"
+            fill="none"
+            stroke="#0F2A33"
+            stroke-width="7.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M13 50 H26 L34.9 38.4 L45.7 62.9 L56.2 46.1 L61.3 50 H90"
+            fill="none"
+            stroke="#0E7C72"
+            stroke-width="7.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >A primeira clínica com VetTempo: Yoshi Vet Care.
+      </p>
+
+      <section id="dia" class="section container">
+        <h2>Um dia normal, com menos coisas para lembrar.</h2>
+        <p class="section-intro">
+          Exemplo: a Bolota está a tomar um comprimido para a alergia e tem a vacina anual a chegar.
+        </p>
+
+        <ol class="timeline">
+          <li class="tstop">
+            <div class="tstop-text">
+              <span class="tstop-time">08:00</span>
+              <h3>Comprimido dado, fica registado.</h3>
+              <p>
+                Marque a dose com um toque. A app mostra o que falta hoje e guarda o histórico, para
+                saber sempre se já a deu.
+              </p>
+            </div>
+            <div
+              class="tstop-mock"
+              role="img"
+              aria-label="Dose das 08:00 marcada como tomada, com a confirmação 'Dose registada'."
+            >
+              <div class="mm" aria-hidden="true">
+                <div class="mm-row">
+                  <span class="mm-title">Apoquel 16 mg</span>
+                  <span class="mm-time">08:00</span>
+                  <span class="pm-check"
+                    ><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">
+                      <path
+                        d="M2.5 7.5l3 3 6-6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                    >Tomada</span
+                  >
+                </div>
+                <span class="mm-chip"
+                  ><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
+                    <path
+                      d="M2.5 7.5l3 3 6-6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  >Dose registada</span
+                >
+              </div>
+            </div>
+          </li>
+
+          <li class="tstop">
+            <div class="tstop-text">
+              <span class="tstop-time">10:15</span>
+              <h3>Voltou a coçar-se. Registe o sintoma.</h3>
+              <p>
+                Anote o que viu e quando. O veterinário vê os mesmos registos na ficha e chega à
+                consulta com a história completa.
+              </p>
+            </div>
+            <div
+              class="tstop-mock"
+              role="img"
+              aria-label="Registo do sintoma 'Comichão' na orelha esquerda, às 10:15."
+            >
+              <div class="mm" aria-hidden="true">
+                <div class="mm-row">
+                  <span class="mm-title">Comichão</span>
+                  <span class="mm-time">10:15</span>
+                </div>
+                <div class="mm-field">
+                  <span class="mm-field-label">Onde</span>
+                  Orelha esquerda
+                </div>
+                <span class="mm-btn">Registar sintoma</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tstop">
+            <div class="tstop-text">
+              <span class="tstop-time">12:40</span>
+              <h3>Uma dúvida? Mande mensagem à clínica.</h3>
+              <p>
+                Escreva quando lhe der jeito, com fotografias ou vídeo se ajudar. A resposta fica na
+                conversa, sem chamadas em espera.
+              </p>
+            </div>
+            <div
+              class="tstop-mock"
+              role="img"
+              aria-label="Conversa com a clínica: o tutor pergunta se pode dar o comprimido com comida e a Dra. Marta responde que sim."
+            >
+              <div class="mm mm-chat" aria-hidden="true">
+                <div class="mm-bubble mm-bubble-own">Posso dar o comprimido com comida?</div>
+                <div class="mm-bubble mm-bubble-other">
+                  Pode, sim. Até ajuda a não enjoar.
+                  <span class="mm-bubble-author">Dra. Marta</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="tstop">
+            <div class="tstop-text">
+              <span class="tstop-time">15:30</span>
+              <h3>Peça a consulta para os dias que lhe dão jeito.</h3>
+              <p>
+                Escolha um intervalo de datas e a parte do dia. A clínica confirma dentro desse
+                intervalo e a consulta aparece na sua agenda. Pode juntá-la ao Google Calendar ou ao
+                calendário do telemóvel.
+              </p>
+            </div>
+            <div
+              class="tstop-mock"
+              role="img"
+              aria-label="Notificação de consulta confirmada para quinta-feira, 14 de janeiro, às 10:30, com botão para adicionar ao calendário."
+            >
+              <div class="mm" aria-hidden="true">
+                <div class="mm-title">Consulta confirmada</div>
+                <div class="mm-sub">Qui, 14 jan, 10:30</div>
+                <span class="mm-btn mm-btn-secondary">Adicionar ao calendário</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tstop">
+            <div class="tstop-text">
+              <span class="tstop-time">18:20</span>
+              <h3>A clínica deixou uma nota.</h3>
+              <p>
+                Depois da consulta, o veterinário pode escrever indicações na ficha do animal:
+                dieta, próximas análises, cuidados em casa. Ficam lá para reler.
+              </p>
+            </div>
+            <div
+              class="tstop-mock"
+              role="img"
+              aria-label="Nota da clínica: ração de dieta durante seis semanas e repetir análises em março."
+            >
+              <div class="mm" aria-hidden="true">
+                <div class="mm-title">Nota da clínica</div>
+                <div class="mm-sub">
+                  Ração de dieta durante 6 semanas. Repetir análises em março.
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="etiqueta" class="band-dark">
+        <div class="container band-dark-grid">
+          <div>
+            <h2>Se ele fugir, quem o encontrar sabe a quem avisar.</h2>
+            <p class="section-intro">
+              Cada animal tem uma etiqueta QR para imprimir e prender à coleira. Quem a ler com a
+              câmara do telemóvel vê a fotografia e o nome do animal e pode deixar-lhe o contacto e
+              uma mensagem, sem instalar nada nem criar conta. O aviso chega-lhe na VetTempo.
+            </p>
+            <ul class="tag-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path
+                    d="M3 9.5l4 4 8-8"
+                    fill="none"
+                    stroke="#4FD1C1"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                >Para ler, basta a câmara do telemóvel.
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path
+                    d="M3 9.5l4 4 8-8"
+                    fill="none"
+                    stroke="#4FD1C1"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                >O seu telefone só aparece se o autorizar.
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path
+                    d="M3 9.5l4 4 8-8"
+                    fill="none"
+                    stroke="#4FD1C1"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                >Mostra o número do microchip, se o tiver registado.
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="tag-visual"
+            role="img"
+            aria-label="Etiqueta QR redonda de coleira com o nome Bolota e, por cima, a página que aparece a quem a lê: 'Olá! Sou Bolota. Encontrou este animal?' com um botão para avisar o dono."
+          >
+            <div class="tag-coin" aria-hidden="true">
+              <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+                <!-- Decorative QR-like grid; not a scannable code. -->
+                <g fill="#0F2A33">
+                  <rect x="0" y="0" width="26" height="26" rx="3" />
+                  <rect x="58" y="0" width="26" height="26" rx="3" />
+                  <rect x="0" y="58" width="26" height="26" rx="3" />
+                </g>
+                <g fill="#FFFFFF">
+                  <rect x="4" y="4" width="18" height="18" rx="2" />
+                  <rect x="62" y="4" width="18" height="18" rx="2" />
+                  <rect x="4" y="62" width="18" height="18" rx="2" />
+                </g>
+                <g fill="#0F2A33">
+                  <rect x="9" y="9" width="8" height="8" rx="1" />
+                  <rect x="67" y="9" width="8" height="8" rx="1" />
+                  <rect x="9" y="67" width="8" height="8" rx="1" />
+                  <rect x="34" y="6" width="6" height="6" />
+                  <rect x="46" y="6" width="6" height="6" />
+                  <rect x="34" y="18" width="6" height="6" />
+                  <rect x="6" y="34" width="6" height="6" />
+                  <rect x="18" y="34" width="6" height="6" />
+                  <rect x="34" y="34" width="6" height="6" />
+                  <rect x="46" y="34" width="6" height="6" />
+                  <rect x="58" y="34" width="6" height="6" />
+                  <rect x="74" y="34" width="6" height="6" />
+                  <rect x="34" y="46" width="6" height="6" />
+                  <rect x="46" y="46" width="6" height="6" />
+                  <rect x="62" y="46" width="6" height="6" />
+                  <rect x="6" y="46" width="6" height="6" />
+                  <rect x="18" y="46" width="6" height="6" />
+                  <rect x="34" y="58" width="6" height="6" />
+                  <rect x="46" y="58" width="6" height="6" />
+                  <rect x="58" y="58" width="6" height="6" />
+                  <rect x="70" y="58" width="6" height="6" />
+                  <rect x="34" y="70" width="6" height="6" />
+                  <rect x="46" y="70" width="6" height="6" />
+                  <rect x="58" y="70" width="6" height="6" />
+                  <rect x="70" y="70" width="6" height="6" />
+                  <rect x="58" y="46" width="6" height="6" />
+                  <rect x="70" y="46" width="6" height="6" />
+                </g>
+              </svg>
+              <span class="tag-coin-name">Bolota</span>
+            </div>
+            <div class="tag-card" aria-hidden="true">
+              <div class="tc-hi">Olá! Sou Bolota.</div>
+              <div class="tc-sub">Encontrou este animal?</div>
+              <div class="tc-btn">Avisar o dono</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="clinica" class="section container">
+        <div class="clinic-grid">
+          <div>
+            <h2>Você e a sua clínica a olhar para a mesma ficha.</h2>
+            <p class="section-intro">
+              Quando a sua clínica usa a VetTempo, a ficha, a medicação e os sintomas que regista
+              ficam visíveis para a equipa. Acabou-se repetir a história toda ao balcão.
+            </p>
+            <p class="clinic-partner">
+              A Yoshi Vet Care já usa a VetTempo. A sua clínica ainda não? Crie conta na mesma e
+              mostre-lhes.
+            </p>
+          </div>
+          <ul class="icon-list">
+            <li>
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                <circle cx="8" cy="8" r="5" fill="none" stroke="#0E7C72" stroke-width="1.8" />
+                <circle
+                  cx="14.5"
+                  cy="14.5"
+                  r="5"
+                  fill="none"
+                  stroke="#0E7C72"
+                  stroke-width="1.8"
+                /></svg
+              >
+              <span>Vários animais e várias clínicas na mesma conta.</span>
+            </li>
+            <li>
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                <rect
+                  x="3"
+                  y="4"
+                  width="16"
+                  height="14"
+                  rx="3"
+                  fill="none"
+                  stroke="#0E7C72"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M8 11h6"
+                  stroke="#0E7C72"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                /></svg
+              >
+              <span
+                >Pode sair de uma clínica quando quiser e ela deixa de ver a ficha.</span
+              >
+            </li>
+            <li>
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                <path
+                  d="M11 2.5l7 2.6v5.2c0 4.4-3 7.4-7 8.7-4-1.3-7-4.3-7-8.7V5.1z"
+                  fill="none"
+                  stroke="#0E7C72"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                /></svg
+              >
+              <span
+                >Não vendemos dados nem os usamos para publicidade.<br />
+                <a class="privacy-link" href="/privacidade.html">Política de privacidade</a></span
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="perguntas" class="section container">
+        <h2>Perguntas frequentes</h2>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>A minha clínica não usa VetTempo. Posso usar?<span class="faq-icon"></span></summary>
+            <div class="faq-body">
+              <p>
+                Pode. Crie conta, registe os seus animais e use a medicação, a agenda e a etiqueta
+                QR. Quando a sua clínica aderir, aceita o convite dela e a ligação fica feita.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Preciso de instalar alguma app?<span class="faq-icon"></span></summary>
+            <div class="faq-body">
+              <p>
+                Não. A VetTempo abre no browser, em app.vettempo.com, no telemóvel ou no
+                computador.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Quem vê os dados do meu animal?<span class="faq-icon"></span></summary>
+            <div class="faq-body">
+              <p>
+                Você e as clínicas a que se ligar. As conversas, consultas e notas de cada clínica
+                ficam nessa clínica. Não vendemos dados nem os usamos para publicidade.
+                <a href="/privacidade.html">Política de privacidade</a>
+              </p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Tenho mais do que um animal.<span class="faq-icon"></span></summary>
+            <div class="faq-body">
+              <p>
+                Cada um tem a sua ficha, a sua medicação e a sua etiqueta QR, tudo na mesma conta.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Recebi um email da minha clínica. E agora?<span class="faq-icon"></span></summary>
+            <div class="faq-body">
+              <p>
+                Abra o link do email para definir a palavra-passe e entre em app.vettempo.com com
+                esse email.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="band-cta" id="cta-final">
+        <div class="container">
+          <h2>Comece pela ficha do seu animal.</h2>
+          <p>Nome, espécie, data de nascimento e uma fotografia. O resto vai-se juntando com o tempo.</p>
+          <div class="band-cta-actions">
+            <a class="btn btn-primary" href="https://app.vettempo.com/?signup=1">Criar conta</a>
+            <a class="text-link" href="https://app.vettempo.com">Já tenho conta</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <span class="footer-mark">
+        <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            d="M79.3 68.8 A40 40 0 1 1 77.9 28.8"
+            fill="none"
+            stroke="#0F2A33"
+            stroke-width="7.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M13 50 H26 L34.9 38.4 L45.7 62.9 L56.2 46.1 L61.3 50 H90"
+            fill="none"
+            stroke="#0E7C72"
+            stroke-width="7.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <a href="/privacidade.html">Política de privacidade</a>
+      <a lang="en" hreflang="en" href="/en/">English</a>
+      <span>© 2026 VetTempo</span>
+    </footer>
+
+    <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+      <a class="btn btn-primary" href="https://app.vettempo.com/?signup=1" tabindex="-1"
+        >Criar conta</a
+      >
     </div>
+
+    <script>
+      (function () {
+        var bar = document.getElementById('sticky-cta');
+        var link = bar && bar.querySelector('a');
+        if (!bar || !link) return;
+        function show(visible) {
+          bar.classList.toggle('is-visible', visible);
+          bar.setAttribute('aria-hidden', visible ? 'false' : 'true');
+          link.tabIndex = visible ? 0 : -1;
+        }
+        if (!('IntersectionObserver' in window)) {
+          show(true);
+          return;
+        }
+        var inView = new Set();
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) inView.add(entry.target);
+              else inView.delete(entry.target);
+            });
+            show(inView.size === 0);
+          },
+          { threshold: 0.15 }
+        );
+        ['cta-hero', 'cta-final'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      })();
+    </script>
   </body>
 </html>
