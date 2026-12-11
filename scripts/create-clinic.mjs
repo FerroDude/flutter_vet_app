@@ -3,25 +3,20 @@
 // refuses to touch a clinic id that already exists.
 //
 // Usage (gcloud Application Default Credentials, project owner's account):
-//   GOOGLE_CLOUD_PROJECT=vetplus-digital npm run create-clinic -- <clinic-id> "<Name>" <owner-email> [#RRGGBB]
+//   GOOGLE_CLOUD_PROJECT=vetplus-digital npm run create-clinic -- <clinic-id> "<Name>" <owner-email>
 //   ... add --apply to write; without it the script only prints the plan.
 
 import { initializeApp, applicationDefault } from 'firebase-admin/app';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 
 const apply = process.argv.includes('--apply');
-const [clinicId, name, emailArg, primaryArg] = process.argv
+const [clinicId, name, emailArg] = process.argv
   .slice(2)
   .filter((a) => a !== '--apply');
 const email = (emailArg ?? '').trim().toLowerCase();
-const primary = primaryArg ?? '#0E7C72';
 
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(clinicId ?? '') || !name?.trim() || !email.includes('@')) {
-  console.error('Usage: npm run create-clinic -- <clinic-id> "<Name>" <owner-email> [#RRGGBB] [--apply]');
-  process.exit(1);
-}
-if (!/^#[0-9a-f]{6}$/i.test(primary)) {
-  console.error(`Invalid color ${primary}; use #RRGGBB.`);
+  console.error('Usage: npm run create-clinic -- <clinic-id> "<Name>" <owner-email> [--apply]');
   process.exit(1);
 }
 if (process.env.GOOGLE_CLOUD_PROJECT !== 'vetplus-digital') {
@@ -56,7 +51,7 @@ const now = Date.now();
 const clinicDoc = {
   name: name.trim(),
   isActive: true,
-  brand: { primary: primary.toUpperCase(), accent: null, logoWideUrl: null, logoMarkUrl: null },
+  brand: { logoWideUrl: null, logoMarkUrl: null },
   contact: { phone: null, address: null, postalCode: null },
   createdAt: now,
   updatedAt: now,

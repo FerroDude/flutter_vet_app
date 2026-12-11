@@ -17,8 +17,8 @@ describe('clinicFromFirestore', () => {
       updatedAt: 1_700_000_001_000,
     });
     expect(c.id).toBe('yoshi-vet-care');
-    expect(c.brand.primary).toBe('#FA5119');
-    expect(c.brand.logoWideUrl).toBe('u1');
+    // Legacy colour fields are ignored — brand only carries the logos.
+    expect(c.brand).toEqual({ logoWideUrl: 'u1', logoMarkUrl: 'u2' });
     expect(c.contact.phone).toBe('210000000');
     expect(c.createdAt.getTime()).toBe(1_700_000_000_000);
   });
@@ -26,8 +26,8 @@ describe('clinicFromFirestore', () => {
   it('defaults missing brand/contact/isActive', () => {
     const c = clinicFromFirestore('x', { name: 'X' });
     expect(c.isActive).toBe(true);
-    expect(c.brand.primary).toBe('');
-    expect(c.brand.accent).toBeNull();
+    expect(c.brand.logoWideUrl).toBeNull();
+    expect(c.brand.logoMarkUrl).toBeNull();
     expect(c.contact.phone).toBeNull();
   });
 });

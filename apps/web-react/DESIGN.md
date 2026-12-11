@@ -7,10 +7,8 @@ follow these tokens and rules.
 **Brand model.** VetTempo is the platform shell: it owns the login screen, the
 error/"no access" screens, the public QR pet page, the favicon, the fonts and
 every neutral. Inside the signed-in apps (`VetApp`/`ClientApp`) the *clinic*
-brand applies — clinic logo plus clinic primary colour. The override surface is
-deliberately small (see §2); neutrals always stay VetTempo. For now there is a
-single hardcoded clinic (`YOSHI_CLINIC` in `src/lib/brand.ts`) until clinics
-exist in Firestore.
+logo appears (wide logo, or the clinic name as text when none exists) — all
+colours stay on the fixed VetTempo theme.
 
 ---
 
@@ -41,8 +39,7 @@ loses trust before the content is read.
   Section labels use the `.eyebrow` pattern.
 - **Editorial rhythm.** Sections lead with an eyebrow → title (`SectionHeader`),
   so the page reads as deliberately composed, not auto-stacked.
-- **One confident hero color** (the VetTempo teal on the shell; the clinic
-  primary inside the apps). No gradients.
+- **One confident hero color** (the VetTempo teal, everywhere). No gradients.
 - **Layered shadows** (multi-offset, low opacity) for real depth; hairlines for
   separation. Crisper radius, concentric.
 - **Specific microcopy.** Time-aware greeting + real date; say exactly what a
@@ -74,8 +71,7 @@ serif pairing). Soft layered shadows over hard borders. Pill-shaped primary
 actions.
 
 Commit to this. Do **not** introduce purple/blue gradients, neon, glassmorphism,
-or generic SaaS hero clichés. One hero color per context (VetTempo teal on the
-shell, clinic primary inside the apps), used confidently.
+or generic SaaS hero clichés. One hero color (VetTempo teal), used confidently.
 
 ---
 
@@ -113,14 +109,14 @@ symptom       #e23670 (magenta pink)
   --card-foreground:      195 55% 13%;
   --popover:              0 0% 100%;
   --popover-foreground:   195 55% 13%;
-  --primary:              175 80% 27%;   /* #0E7C72 — clinic-overridable */
+  --primary:              175 80% 27%;   /* #0E7C72 */
   --primary-foreground:   0 0% 100%;
   --primary-light:        175 80% 95%;   /* primary H/S, L 95% */
   --secondary:            191 24% 91%;   /* #E3ECEE */
   --secondary-foreground: 195 55% 13%;
   --muted:                191 24% 91%;
   --muted-foreground:     199 22% 31%;   /* #3D5560 */
-  --accent:               173 59% 56%;   /* #4FD1C1 — clinic-overridable */
+  --accent:               173 59% 56%;   /* #4FD1C1 */
   --accent-foreground:    195 55% 13%;
   --destructive:          0 84% 60%;
   --destructive-foreground: 0 0% 100%;
@@ -131,7 +127,7 @@ symptom       #e23670 (magenta pink)
   --input:                193 21% 83%;
   --ring:                 175 80% 27%;   /* = --primary */
 
-  /* Fixed VetTempo brand — clinic branding must NEVER override these. */
+  /* Fixed VetTempo brand tokens. */
   --vt-ink:               195 55% 13%;
   --vt-teal:              175 80% 27%;
   --vt-teal-light:        173 59% 56%;
@@ -142,26 +138,21 @@ symptom       #e23670 (magenta pink)
 
 The app is light-only — there is no dark theme.
 
-### Clinic brand overrides (`src/lib/brand.ts`)
+### Clinic branding
 
-Only these tokens are overridable by a clinic brand, applied as inline styles on
-`document.documentElement` by `applyBrand(brand)` / `useBrand(brand)`:
+Clinics only supply logos — no colour overrides. All colour tokens are fixed
+VetTempo:
 
-- `--primary` and `--ring` = clinic primary (hex → HSL triple)
-- `--primary-light` = primary H/S with L 95%
-- `--primary-foreground` = white when `contrastRatio('#FFFFFF', primary) >= 3`,
-  else VetTempo ink `#0F2A33`
-- `--accent` = clinic accent, only when provided (`--accent-foreground` unchanged)
-
-Everything else — neutrals, `--vt-*`, shadows, event colors — stays VetTempo.
-`applyBrand(null)` removes exactly those inline properties and resets
-`<meta name="theme-color">` to `#0E7C72`.
+- The **wide logo** shows in the shell header/sidebar and the clinic switcher;
+  the clinic name as text is the fallback.
+- The **mark** shows in pickers (`ClinicMark`); the fallback is the clinic's
+  initials monogram on `--primary`.
 
 Rules: WCAG AA — 4.5:1 normal text, 3:1 large. Never use color alone to convey
 state (pair with icon/label). Default CTAs use `--primary`; `--accent` is for
 tint fills and decorative touches (the light teal is never text on light
 backgrounds). Shell surfaces (auth, gates, public tag page) always show VetTempo
-brand; signed-in surfaces show the clinic brand.
+brand; signed-in surfaces show the clinic logo on VetTempo colours.
 
 ---
 
@@ -349,9 +340,8 @@ med active success   paused warning   completed muted   discontinued destructive
   (`--color-*` → `hsl(var(--token))`, plus `vt-ink`/`vt-teal`/`vt-teal-light`
   so `bg-vt-ink` etc. work).
 - shadcn components consume the semantic tokens directly.
-- Clinic branding goes through `src/lib/brand.ts` only — components never set
-  CSS vars themselves, and nothing outside `brand.ts` touches the overridable
-  tokens at runtime.
+- Clinic branding is logos only — components never set CSS vars themselves, and
+  nothing overrides tokens at runtime.
 - Event/status colors live as named tokens (`--event-appointment`, etc.) so the
   calendar and dashboards match mobile semantics.
 - Keep this file the single source of truth; when in doubt, follow `interface-kit`

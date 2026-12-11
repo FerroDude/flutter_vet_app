@@ -1,4 +1,3 @@
-import { contrastRatio, VETTEMPO_BRAND } from '@/lib/brand';
 import { cn } from '@/lib/cn';
 
 /* VetTempo mark geometry (measured from the brand icon, viewBox 0 0 100 100):
@@ -100,8 +99,8 @@ function clinicInitials(name: string): string {
 }
 
 export interface ClinicMarkProps {
-  /** Clinic brand (logoMarkUrl preferred; monogram on brand.primary otherwise). */
-  brand?: { primary: string; logoMarkUrl?: string | null } | null;
+  /** Clinic brand (logoMarkUrl preferred; monogram on VetTempo primary otherwise). */
+  brand?: { logoMarkUrl?: string | null } | null;
   name: string;
   /** Square edge in px (default 28). */
   size?: number;
@@ -110,9 +109,7 @@ export interface ClinicMarkProps {
 
 /**
  * Small square clinic mark used in pickers: the clinic's own logoMarkUrl, or a
- * monogram on its own brand.primary (each clinic keeps its identity regardless
- * of the active theme). Text is white or ink by the same ≥3 contrast rule as
- * brandVars.
+ * monogram on the fixed VetTempo primary.
  */
 export function ClinicMark({ brand, name, size = 28, className }: ClinicMarkProps) {
   const style: React.CSSProperties = {
@@ -133,18 +130,14 @@ export function ClinicMark({ brand, name, size = 28, className }: ClinicMarkProp
       </span>
     );
   }
-  const bg = brand?.primary || VETTEMPO_BRAND.primary;
-  let fg = '#FFFFFF';
-  try {
-    fg = contrastRatio('#FFFFFF', bg) >= 3 ? '#FFFFFF' : 'hsl(195 55% 13%)';
-  } catch {
-    /* keep white */
-  }
   return (
     <span
-      style={{ ...style, backgroundColor: bg, color: fg, fontSize: size * 0.38 }}
+      style={{ ...style, fontSize: size * 0.38 }}
       aria-hidden
-      className={cn(cls, 'font-semibold tracking-wide uppercase select-none')}
+      className={cn(
+        cls,
+        'bg-primary text-primary-foreground font-semibold tracking-wide uppercase select-none',
+      )}
     >
       {clinicInitials(name)}
     </span>

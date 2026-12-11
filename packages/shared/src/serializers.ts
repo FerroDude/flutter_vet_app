@@ -84,8 +84,6 @@ export function clinicFromFirestore(id: string, data: Data): Clinic {
     name: (data.name as string) ?? '',
     isActive: data.isActive !== false,
     brand: {
-      primary: (brand.primary as string) ?? '',
-      accent: (brand.accent as string | null) ?? null,
       logoWideUrl: (brand.logoWideUrl as string | null) ?? null,
       logoMarkUrl: (brand.logoMarkUrl as string | null) ?? null,
     },

@@ -11,8 +11,6 @@ import { ClinicRole, UserType } from './enums';
 export type ClinicMemberRole = 'owner' | 'vet';
 
 export interface ClinicBrand {
-  primary: string;
-  accent?: string | null;
   logoWideUrl?: string | null;
   logoMarkUrl?: string | null;
 }

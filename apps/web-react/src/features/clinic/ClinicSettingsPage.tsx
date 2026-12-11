@@ -3,7 +3,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
   type ReactNode,
 } from 'react';
 import { toast } from 'sonner';
@@ -20,14 +19,7 @@ import {
   updateClinicMember,
   uploadClinicLogo,
 } from '@/lib/clinicService';
-import {
-  VETTEMPO_BRAND,
-  brandReadabilityWarning,
-  brandVars,
-  isHexColor,
-} from '@/lib/brand';
 import { EMAIL_RE } from '@/lib/contact';
-import { inputBase } from '@/components/ui/TextField';
 import { errorMessage } from '@/lib/format';
 import { cn } from '@/lib/cn';
 import { t } from '@/i18n';
@@ -351,38 +343,23 @@ function BrandSection({
   clinic: Clinic;
   onError: (e: unknown) => void;
 }) {
-  const [primary, setPrimary] = useState(clinic.brand.primary || VETTEMPO_BRAND.primary);
   const [logoWideUrl, setLogoWideUrl] = useState(clinic.brand.logoWideUrl ?? null);
   const [logoMarkUrl, setLogoMarkUrl] = useState(clinic.brand.logoMarkUrl ?? null);
-  const [primaryError, setPrimaryError] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const draft: ClinicBrand = useMemo(
-    () => ({
-      primary: isHexColor(primary) ? primary : clinic.brand.primary || VETTEMPO_BRAND.primary,
-      accent: clinic.brand.accent ?? null,
-      logoWideUrl,
-      logoMarkUrl,
-    }),
-    [primary, logoWideUrl, logoMarkUrl, clinic.brand.primary, clinic.brand.accent],
-  );
+  const draft: ClinicBrand = { logoWideUrl, logoMarkUrl };
 
   const saved = clinic.brand;
   const dirty =
-    draft.primary !== (saved.primary || '') ||
     (logoWideUrl ?? null) !== (saved.logoWideUrl ?? null) ||
     (logoMarkUrl ?? null) !== (saved.logoMarkUrl ?? null);
 
   const save = async () => {
-    if (!isHexColor(primary)) {
-      setPrimaryError(t('clinicSettings.hexInvalid'));
-      return;
-    }
     setSaving(true);
     const prevWide = saved.logoWideUrl ?? null;
     const prevMark = saved.logoMarkUrl ?? null;
     try {
-      await updateClinicBrand(clinicId, { ...draft, primary });
+      await updateClinicBrand(clinicId, draft);
       toast.success(t('clinicSettings.brandSaved'));
       // Best-effort cleanup of replaced logo files.
       if (prevWide && prevWide !== logoWideUrl) void deleteClinicLogoFile(clinicId, prevWide);
@@ -398,23 +375,7 @@ function BrandSection({
     <Section title={t('clinicSettings.brand')}>
       <Card>
         <CardBody className="space-y-5">
-          <div className="sm:max-w-sm">
-            <ColorField
-              label={t('clinicSettings.primary')}
-              value={primary}
-              error={primaryError}
-              onChange={(v) => {
-                setPrimary(v);
-                setPrimaryError('');
-              }}
-            />
-          </div>
-          {isHexColor(primary) && brandReadabilityWarning(primary) && (
-            <p className="rounded-(--radius-md) bg-warning/15 p-3 text-sm text-foreground">
-              {t('clinicSettings.contrastWarn')}
-            </p>
-          )}
-          {isHexColor(primary) && !primaryError && <BrandPreview brand={draft} clinicName={clinic.name} />}
+          <p className="text-sm text-muted-foreground">{t('clinicSettings.logosHint')}</p>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <LogoPicker
@@ -443,82 +404,6 @@ function BrandSection({
         </CardBody>
       </Card>
     </Section>
-  );
-}
-
-/** A color picker paired with a hex text field, kept in sync. */
-function ColorField({
-  label,
-  value,
-  onChange,
-  error,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  error?: string;
-}) {
-  return (
-    <div>
-      <span className="mb-1.5 block text-sm font-medium text-foreground">{label}</span>
-      <div className="flex items-start gap-2">
-        <input
-          type="color"
-          aria-label={label}
-          value={isHexColor(value) ? value : '#0E7C72'}
-          onChange={(e) => onChange(e.target.value.toUpperCase())}
-          className="h-11 w-11 shrink-0 cursor-pointer rounded-(--radius-sm) border border-input bg-card p-1"
-        />
-        <div className="flex-1">
-          <input
-            aria-label={`${label} (hex)`}
-            value={value}
-            placeholder="#0E7C72"
-            maxLength={7}
-            aria-invalid={Boolean(error)}
-            onChange={(e) => onChange(e.target.value)}
-            className={cn(
-              inputBase,
-              error ? 'border-destructive' : 'border-input',
-            )}
-          />
-          {error && (
-            <p aria-live="polite" className="mt-1.5 text-xs font-medium text-destructive">
-              {error}
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Live mini preview rendered inside the draft brand's vars (not the app's). */
-function BrandPreview({ brand, clinicName }: { brand: ClinicBrand; clinicName: string }) {
-  const style = brandVars(brand) as CSSProperties;
-  return (
-    <div style={style} className="overflow-hidden rounded-(--radius-md) border border-border">
-      <div className="flex items-center gap-3 border-b border-border bg-card px-4 py-3">
-        <span className="truncate font-semibold text-foreground">{clinicName}</span>
-        <span className="ml-auto rounded-full bg-primary-light px-2.5 py-1 text-xs font-semibold text-primary">
-          3
-        </span>
-      </div>
-      <div className="flex flex-wrap items-center gap-3 bg-card px-4 py-3">
-        <span className="rounded-full bg-primary-light px-3 py-1.5 text-xs font-medium text-primary">
-          {t('nav.agenda')}
-        </span>
-        <span className="text-sm text-muted-foreground">{t('nav.clients')}</span>
-        <Button size="sm">{t('common.save')}</Button>
-        <a
-          href="#"
-          onClick={(e) => e.preventDefault()}
-          className="text-sm font-medium text-primary hover:underline"
-        >
-          {t('clinicSettings.previewLink')}
-        </a>
-      </div>
-    </div>
   );
 }
 

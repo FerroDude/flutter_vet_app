@@ -13,7 +13,6 @@ import {
 } from 'react';
 import type { Clinic, ClinicMember } from '@vetplus/shared';
 import { useAuth } from '@/auth/AuthProvider';
-import { useBrand } from '@/lib/brand';
 import { useClinic, useClinicMembers, useClinicsByIds } from '@/lib/clinicService';
 import { ClinicLogo, VetTempoLogo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
@@ -123,7 +122,6 @@ export function ClinicProvider({
   const { clinic, loading: clinicLoading } = useClinic(clinicId);
   const { members, loading: membersLoading } = useClinicMembers(clinicId);
   const { clinics } = useClinicsByIds(clinicIds);
-  useBrand(clinic?.brand ?? null);
 
   const myMember = useMemo(() => members.find((m) => m.uid === uid) ?? null, [members, uid]);
 

@@ -90,8 +90,8 @@ beforeEach(async () => {
     for (const [uid, data] of Object.entries(users)) {
       await setDoc(doc(db, 'users', uid), data);
     }
-    await setDoc(doc(db, 'clinics', A), { name: 'Clinic A', isActive: true, brand: { primary: '#0E7C72' }, contact: {} });
-    await setDoc(doc(db, 'clinics', B), { name: 'Clinic B', isActive: true, brand: { primary: '#000000' }, contact: {} });
+    await setDoc(doc(db, 'clinics', A), { name: 'Clinic A', isActive: true, brand: {}, contact: {} });
+    await setDoc(doc(db, 'clinics', B), { name: 'Clinic B', isActive: true, brand: {}, contact: {} });
     await setDoc(doc(db, `clinics/${A}/members/ownerA`), member('owner'));
     await setDoc(doc(db, `clinics/${A}/members/vetA`), member('vet'));
     await setDoc(doc(db, `clinics/${A}/members/vetAB`), member('vet'));
@@ -718,10 +718,10 @@ describe('clinic docs', () => {
     const ownerA = db('ownerA');
     const vetA = db('vetA');
     await assertSucceeds(
-      updateDoc(doc(ownerA, `clinics/${A}`), { 'brand.primary': '#FA5119', updatedAt: 2 }),
+      updateDoc(doc(ownerA, `clinics/${A}`), { 'brand.logoWideUrl': 'https://example.com/a.png', updatedAt: 2 }),
     );
     await assertFails(updateDoc(doc(ownerA, `clinics/${A}`), { isActive: false }));
-    await assertFails(updateDoc(doc(vetA, `clinics/${A}`), { 'brand.primary': '#000' }));
+    await assertFails(updateDoc(doc(vetA, `clinics/${A}`), { 'brand.logoWideUrl': 'https://example.com/a.png' }));
     await assertFails(setDoc(doc(ownerA, 'clinics/new'), { name: 'X' }));
     await assertFails(deleteDoc(doc(ownerA, `clinics/${A}`)));
   });

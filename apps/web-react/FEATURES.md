@@ -6,7 +6,7 @@ What the React app in `apps/web-react` does. Shared types and medication math li
 
 VetTempo is a multi-clinic platform. A clinic (`clinics/{id}`) has staff members with role `owner` or `vet` (an owner is also a vet) and linked clients. Staff can belong to several clinics and clients can be linked to several. All clinic staff share the clinic's clients and their pets/meds/symptoms; private and public notes are per clinic. Chats and appointment requests are assigned to one vet — "any vet" goes to the pool where every vet of the clinic sees it and the first to claim it keeps it; the assigned vet can pass it back to the clinic.
 
-**Branding**: VetTempo is the platform shell (login, error/gate screens, public QR pet page, favicon, fonts, neutrals). Inside the signed-in apps the active clinic's `brand` doc applies (`useBrand`), with the clinic logo or its name as text when no logo exists.
+**Branding**: VetTempo is the platform shell (login, error/gate screens, public QR pet page, favicon, fonts, neutrals). Inside the signed-in apps the active clinic's logo shows (or its name as text when no logo exists) on the fixed VetTempo theme.
 
 The UI is available in European Portuguese (`pt-PT`) and English (`en`), chosen per device on the login screen (PT | EN) or in Profile → Language; switching reloads the app.
 
@@ -110,7 +110,7 @@ All cold-start free (`minInstances: 0`); Google calls go through plain `fetch` R
 - Account deletion: not offered; the vet manages client accounts.
 - **Clinic settings (owners)** — `/clinic` (owner-only nav + route): team management
   (add vet/owner via `createClinicVet` + invite email, promote/demote, deactivate — pending
-  chats/requests return to the pool, reactivate, resend invite, sole-owner guard), brand
-  (main colour with live preview + contrast warning, wide logo and mark uploads
-  to `clinics/{id}/branding/`), and clinic details (name + public
+  chats/requests return to the pool, reactivate, resend invite, sole-owner guard), logos
+  (wide logo and mark uploads to `clinics/{id}/branding/`; colours are the fixed
+  VetTempo theme), and clinic details (name + public
   contact shown to clients).

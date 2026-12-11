@@ -231,12 +231,10 @@ export async function sendStaffInvite(email: string): Promise<void> {
   await sendPasswordResetEmail(auth, email, { url: appLoginUrl(email) });
 }
 
-/** Owner saves the clinic brand (rules: onlyChanges name/brand/contact/updatedAt). */
+/** Owner saves the clinic logos (rules: onlyChanges name/brand/contact/updatedAt). */
 export async function updateClinicBrand(clinicId: string, brand: ClinicBrand): Promise<void> {
   await updateDoc(clinicDoc(clinicId), {
     brand: {
-      primary: brand.primary,
-      accent: brand.accent ?? null,
       logoWideUrl: brand.logoWideUrl ?? null,
       logoMarkUrl: brand.logoMarkUrl ?? null,
     },
