@@ -736,7 +736,7 @@ export const pt = {
   'clinicSettings.role': 'Papel',
   'clinicSettings.saveFailed': 'Não foi possível guardar',
   'clinicSettings.brand': 'Logótipos',
-  'clinicSettings.logosHint': 'Aparecem no topo da app e no seletor de clínicas. As cores são as do VetTempo.',
+  'clinicSettings.logosHint': 'Aparecem no topo da app e no seletor de clínicas.',
   'clinicSettings.logoWide': 'Logótipo (horizontal)',
   'clinicSettings.logoMark': 'Símbolo (ícone)',
   'clinicSettings.noLogo': 'Sem logótipo',

@@ -733,7 +733,7 @@ export const en: Record<TKey, string> = {
   'clinicSettings.role': 'Role',
   'clinicSettings.saveFailed': 'Could not save',
   'clinicSettings.brand': 'Logos',
-  'clinicSettings.logosHint': 'Shown at the top of the app and in the clinic switcher. Colours follow VetTempo.',
+  'clinicSettings.logosHint': 'Shown at the top of the app and in the clinic switcher.',
   'clinicSettings.logoWide': 'Logo (horizontal)',
   'clinicSettings.logoMark': 'Mark (icon)',
   'clinicSettings.noLogo': 'No logo',
