@@ -465,7 +465,7 @@ img {
 
 .timeline {
   list-style: none;
-  margin: 48px 0 0;
+  margin: 32px 0 0;
   padding: 0 0 0 40px;
   position: relative;
 }
@@ -610,7 +610,7 @@ img {
 
 .tag-visual {
   position: relative;
-  min-height: 440px;
+  min-height: 420px;
   max-width: 400px;
 }
 
@@ -656,7 +656,7 @@ img {
 
 @media (max-width: 480px) {
   .tag-visual {
-    min-height: 380px;
+    min-height: 370px;
   }
 
   .tag-card {
@@ -671,7 +671,6 @@ img {
 .clinic-grid {
   display: grid;
   gap: 40px;
-  margin-top: 20px;
 }
 
 .clinic-partner {
@@ -717,7 +716,6 @@ img {
   .clinic-grid {
     grid-template-columns: 1fr 1fr;
     gap: 64px;
-    margin-top: 32px;
   }
 }
 
@@ -897,10 +895,6 @@ img {
 /* ----------------------------- sticky mobile CTA -------------------------- */
 
 @media (max-width: 639px) {
-  body {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom));
-  }
-
   .sticky-cta {
     position: fixed;
     left: 0;
