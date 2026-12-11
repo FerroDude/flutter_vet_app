@@ -66,6 +66,14 @@ The old Flutter app (and its Cloud Functions) is archived on the `archive/mobile
   https://vettempo.com in `apps/web-react/.env.production`).
 - Router uses `basename={import.meta.env.BASE_URL}`; never hardcode `/` for asset or SW paths.
 
+## Auth emails
+- Every app email (vet invite, client access, forgot password) is the Firebase Auth **Password
+  reset** template (`sendPasswordResetEmail`), sent from `noreply@vettempo.com` (custom sender
+  domain verified 2026-12; SPF/DKIM records at my.dominios.pt).
+- Template source: `scripts/email-templates/password-reset.html` (static bilingual PT/EN, uses
+  `%LINK%`/`%EMAIL%`). Firebase blocks body/subject edits in the console: changes go through
+  Firebase Support (case 10436438) with the subject + full HTML.
+
 ## Accounts
 - No in-app sign-up. Rules forbid self-created profiles.
 - Vets: `GOOGLE_CLOUD_PROJECT=vetplus-digital npm run create-vet -- <email> "<name>"` creates the
