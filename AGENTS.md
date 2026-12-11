@@ -59,6 +59,10 @@ The old Flutter app (and its Cloud Functions) is archived on the `archive/mobile
   www.vettempo.com CNAME → vettempo-site.web.app, Firebase redirects it to the apex. The
   *.web.app/*.firebaseapp.com fallback hosts JS-redirect to vettempo.com. The app's
   `/privacidade.html` 301s to the landing policy.
+- Landing app screenshots (`sites/landing/shots/{pt,en}/*.webp`) are real app components rendered
+  with mock data by the dev-only harness `apps/web-react/landing-shots.html` (+ `src/landing-shots/`).
+  After UI changes, regenerate with `node scripts/landing-shots.mjs` (installs pinned playwright +
+  sharp into %TEMP% on first run). Print QR for vettempo.com: `sites/landing/qr/vettempo-qr.{svg,png}`.
 - Custom domain app.vettempo.com (DNS at my.dominios.pt: CNAME app → vettempo-app.web.app). If the
   domain/subdomain ever changes, update: Firebase Hosting custom domain + DNS, Firebase Auth
   authorized domains, Google OAuth JS origins, `APP_URL` in `functions/src/gcal/sync.ts`, `TARGET`

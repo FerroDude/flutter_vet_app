@@ -327,152 +327,19 @@ img {
 .phone-screen {
   border-radius: 30px;
   background: var(--bg);
-  padding: 20px 14px 18px;
   overflow: hidden;
-  font-size: 13px;
-  line-height: 1.45;
+}
+
+.phone-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media (min-width: 960px) {
   .phone {
     width: 340px;
   }
-}
-
-.pm-pet {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.pm-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--teal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  font-weight: 600;
-  flex-shrink: 0;
-}
-
-.pm-pet-name {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.pm-pet-sub {
-  color: var(--text-muted);
-  font-size: 12.5px;
-}
-
-.pm-card {
-  background: var(--surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  padding: 12px 14px;
-  margin-bottom: 10px;
-}
-
-.pm-card-title {
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-
-.pm-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-block: 6px;
-}
-
-.pm-row + .pm-row {
-  border-top: 1px solid var(--border);
-}
-
-.pm-med {
-  flex: 1;
-  min-width: 0;
-}
-
-.pm-row-name {
-  display: block;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.pm-row-time {
-  display: block;
-  margin-top: 2px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-  font-size: 12.5px;
-}
-
-.pm-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--success);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.pm-check svg {
-  flex-shrink: 0;
-}
-
-.pm-mini-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
-  background: var(--teal);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.pm-mini-btn-secondary {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--ink);
-}
-
-.pm-card-footer {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 11.5px;
-}
-
-.pm-card .pm-line {
-  font-weight: 500;
-}
-
-.pm-card .pm-sub {
-  color: var(--text-muted);
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-.pm-note-author {
-  margin-top: 6px;
-  color: var(--teal);
-  font-size: 12px;
-  font-weight: 500;
 }
 
 /* ------------------------------ pulse line -------------------------------- */
@@ -672,121 +539,15 @@ img {
   }
 }
 
-/* Mini-mockups — small UI vignettes next to each timeline stop. */
+/* Real-app screenshots from scripts/landing-shots.mjs (sites/landing/shots). */
 
-.mm {
-  background: var(--surface);
+.shot {
+  display: block;
+  width: 100%;
+  max-width: 370px;
+  height: auto;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  padding: 14px 16px;
-  font-size: 13px;
-  line-height: 1.45;
-  max-width: 340px;
-}
-
-.mm-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.mm-title {
-  font-weight: 600;
-  font-size: 13.5px;
-}
-
-.mm-sub {
-  color: var(--text-muted);
-  font-size: 12.5px;
-}
-
-.mm-time {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-  font-size: 12.5px;
-}
-
-.mm-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--tint);
-  color: var(--teal);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.mm-field {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 7px 10px;
-  font-size: 12.5px;
-  margin-top: 8px;
-}
-
-.mm-field .mm-field-label {
-  display: block;
-  color: var(--text-muted);
-  font-size: 10.5px;
-}
-
-.mm-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  margin-top: 12px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  background: var(--teal);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.mm-btn-secondary {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--ink);
-}
-
-.mm-chat {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.mm-bubble {
-  max-width: 85%;
-  padding: 8px 12px;
-  border-radius: var(--radius-md);
-  font-size: 12.5px;
-}
-
-.mm-bubble-own {
-  align-self: flex-end;
-  background: var(--tint);
-  border-bottom-right-radius: 4px;
-}
-
-.mm-bubble-other {
-  align-self: flex-start;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-bottom-left-radius: 4px;
-}
-
-.mm-bubble-author {
-  display: block;
-  margin-top: 4px;
-  color: var(--teal);
-  font-size: 11px;
-  font-weight: 500;
 }
 
 /* --------------------------- QR tag (dark band) --------------------------- */
@@ -849,7 +610,7 @@ img {
 
 .tag-visual {
   position: relative;
-  min-height: 280px;
+  min-height: 440px;
   max-width: 400px;
 }
 
@@ -887,40 +648,17 @@ img {
   position: absolute;
   left: 130px;
   top: 130px;
-  width: 220px;
-  background: var(--bg);
-  color: var(--ink);
+  width: 230px;
+  height: auto;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
-  padding: 16px;
-  font-size: 13px;
-}
-
-.tag-card .tc-hi {
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.tag-card .tc-sub {
-  color: var(--text-muted);
-  font-size: 12px;
-  margin-top: 2px;
-}
-
-.tag-card .tc-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  margin-top: 12px;
-  border-radius: var(--radius-pill);
-  background: var(--teal);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 500;
 }
 
 @media (max-width: 480px) {
+  .tag-visual {
+    min-height: 380px;
+  }
+
   .tag-card {
     left: auto;
     right: 0;

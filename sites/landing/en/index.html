@@ -75,62 +75,15 @@
           </div>
 
           <div class="hero-mock">
-            <div
-              class="phone"
-              role="img"
-              aria-label="Phone showing Bolota's record in VetTempo: today's medication with one dose taken and one to go, the next yearly vaccine visit and a note from the clinic."
-            >
-              <div class="phone-screen" aria-hidden="true">
-                <div class="pm-pet">
-                  <span class="pm-avatar">B</span>
-                  <span>
-                    <span class="pm-pet-name">Bolota</span><br />
-                    <span class="pm-pet-sub">Beagle, 4 years</span>
-                  </span>
-                </div>
-
-                <div class="pm-card">
-                  <div class="pm-card-title">Today's medication</div>
-                  <div class="pm-row">
-                    <span class="pm-med">
-                      <span class="pm-row-name">Apoquel 16 mg</span>
-                      <span class="pm-row-time">08:00</span>
-                    </span>
-                    <span class="pm-check"
-                      ><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">
-                        <path
-                          d="M2.5 7.5l3 3 6-6"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        /></svg
-                      >Taken</span
-                    >
-                  </div>
-                  <div class="pm-row">
-                    <span class="pm-med">
-                      <span class="pm-row-name">Apoquel 16 mg</span>
-                      <span class="pm-row-time">20:00</span>
-                    </span>
-                    <span class="pm-mini-btn">Log dose</span>
-                  </div>
-                  <div class="pm-card-footer">1 of 2 taken today</div>
-                </div>
-
-                <div class="pm-card">
-                  <div class="pm-card-title">Next visit</div>
-                  <div class="pm-line">Yearly vaccine</div>
-                  <div class="pm-sub">Thu, 14 Jan, 10:30</div>
-                  <div class="pm-sub">Yoshi Vet Care</div>
-                </div>
-
-                <div class="pm-card">
-                  <div class="pm-card-title">Note from the clinic</div>
-                  <div>Great weight. We'll weigh her again at the vaccine.</div>
-                  <div class="pm-note-author">Dr. Marta</div>
-                </div>
+            <div class="phone">
+              <div class="phone-screen">
+                <img
+                  src="/shots/en/hero.webp"
+                  width="390"
+                  height="780"
+                  fetchpriority="high"
+                  alt="The VetTempo app on a phone: Ana Costa's dashboard with Bolota's yearly vaccine visit, the active Apoquel medication and the app's bottom tab bar."
+                />
               </div>
             </div>
           </div>
@@ -181,41 +134,16 @@
                 history, so you always know whether she had it.
               </p>
             </div>
-            <div
-              class="tstop-mock"
-              role="img"
-              aria-label="The 08:00 dose marked as taken, with a 'Dose logged' confirmation."
-            >
-              <div class="mm" aria-hidden="true">
-                <div class="mm-row">
-                  <span class="mm-title">Apoquel 16 mg</span>
-                  <span class="mm-time">08:00</span>
-                  <span class="pm-check"
-                    ><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">
-                      <path
-                        d="M2.5 7.5l3 3 6-6"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      /></svg
-                    >Taken</span
-                  >
-                </div>
-                <span class="mm-chip"
-                  ><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
-                    <path
-                      d="M2.5 7.5l3 3 6-6"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg
-                  >Dose logged</span
-                >
-              </div>
+            <div class="tstop-mock">
+              <img
+                class="shot"
+                src="/shots/en/dose.webp"
+                width="394"
+                height="346"
+                loading="lazy"
+                decoding="async"
+                alt="The Apoquel 16 mg medication card, twice a day, showing '1 of 2 taken today', the progress bar and the next dose at 20:00 — with the 'Dose logged' confirmation above."
+              />
             </div>
           </li>
 
@@ -228,22 +156,16 @@
                 the visit with the full story.
               </p>
             </div>
-            <div
-              class="tstop-mock"
-              role="img"
-              aria-label="A symptom entry for 'Itching' on the left ear, at 10:15."
-            >
-              <div class="mm" aria-hidden="true">
-                <div class="mm-row">
-                  <span class="mm-title">Itching</span>
-                  <span class="mm-time">10:15</span>
-                </div>
-                <div class="mm-field">
-                  <span class="mm-field-label">Where</span>
-                  Left ear
-                </div>
-                <span class="mm-btn">Log symptom</span>
-              </div>
+            <div class="tstop-mock">
+              <img
+                class="shot"
+                src="/shots/en/symptom.webp"
+                width="370"
+                height="204"
+                loading="lazy"
+                decoding="async"
+                alt="The Symptoms section with the 'Itching' entry from Friday, 11 Dec at 10:15 and the note 'Left ear. Scratches more after walks.'"
+              />
             </div>
           </li>
 
@@ -256,18 +178,16 @@
                 the conversation, no waiting on hold.
               </p>
             </div>
-            <div
-              class="tstop-mock"
-              role="img"
-              aria-label="A chat with the clinic: the owner asks if the tablet can be given with food and Dr. Marta says yes."
-            >
-              <div class="mm mm-chat" aria-hidden="true">
-                <div class="mm-bubble mm-bubble-own">Can I give the tablet with food?</div>
-                <div class="mm-bubble mm-bubble-other">
-                  Yes, you can. It even helps with nausea.
-                  <span class="mm-bubble-author">Dr. Marta</span>
-                </div>
-              </div>
+            <div class="tstop-mock">
+              <img
+                class="shot"
+                src="/shots/en/chat.webp"
+                width="370"
+                height="205"
+                loading="lazy"
+                decoding="async"
+                alt="A chat with the clinic: 'Can I give the tablet with food?' at 12:40 and the reply 'Yes, you can. It even helps with nausea.' at 12:52."
+              />
             </div>
           </li>
 
@@ -280,16 +200,16 @@
                 visit shows up in your agenda. Add it to Google Calendar or your phone's calendar.
               </p>
             </div>
-            <div
-              class="tstop-mock"
-              role="img"
-              aria-label="A visit-confirmed notification for Thursday, 14 January at 10:30, with an add-to-calendar button."
-            >
-              <div class="mm" aria-hidden="true">
-                <div class="mm-title">Visit confirmed</div>
-                <div class="mm-sub">Thu, 14 Jan, 10:30</div>
-                <span class="mm-btn mm-btn-secondary">Add to calendar</span>
-              </div>
+            <div class="tstop-mock">
+              <img
+                class="shot"
+                src="/shots/en/confirmed.webp"
+                width="400"
+                height="99"
+                loading="lazy"
+                decoding="async"
+                alt="The 'Appointment confirmed' notification with 'Bolota · Thu, Jan 14, 10:30' and a View button."
+              />
             </div>
           </li>
 
@@ -302,15 +222,16 @@
                 blood tests, home care. They stay there to reread.
               </p>
             </div>
-            <div
-              class="tstop-mock"
-              role="img"
-              aria-label="A note from the clinic: diet food for six weeks and repeat blood tests in March."
-            >
-              <div class="mm" aria-hidden="true">
-                <div class="mm-title">Note from the clinic</div>
-                <div class="mm-sub">Diet food for 6 weeks. Repeat blood tests in March.</div>
-              </div>
+            <div class="tstop-mock">
+              <img
+                class="shot"
+                src="/shots/en/note.webp"
+                width="370"
+                height="222"
+                loading="lazy"
+                decoding="async"
+                alt="The 'Notes from your vet' card with the note 'Diet food for 6 weeks. Repeat blood tests in March.' dated 11 Dec 2026."
+              />
             </div>
           </li>
         </ol>
@@ -365,11 +286,7 @@
             </ul>
           </div>
 
-          <div
-            class="tag-visual"
-            role="img"
-            aria-label="A round collar QR tag with the name Bolota, overlapped by the page a finder sees: 'Hi! I'm Bolota. Found this pet?' with a button to alert the owner."
-          >
+          <div class="tag-visual">
             <div class="tag-coin" aria-hidden="true">
               <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
                 <!-- Decorative QR-like grid; not a scannable code. -->
@@ -415,11 +332,15 @@
               </svg>
               <span class="tag-coin-name">Bolota</span>
             </div>
-            <div class="tag-card" aria-hidden="true">
-              <div class="tc-hi">Hi! I'm Bolota.</div>
-              <div class="tc-sub">Found this pet?</div>
-              <div class="tc-btn">Alert the owner</div>
-            </div>
+            <img
+              class="tag-card"
+              src="/shots/en/tag.webp"
+              width="370"
+              height="461"
+              loading="lazy"
+              decoding="async"
+              alt="Bolota's QR tag page: 'Hi! I'm Bolota.', 'Dog · Beagle', the microchip number, 'Found this pet?' and the 'Alert the owner' button."
+            />
           </div>
         </div>
       </section>

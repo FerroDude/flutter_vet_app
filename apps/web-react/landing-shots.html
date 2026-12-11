@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Dev-only harness for capturing real app UI as landing-page screenshots.
+     Not part of the production build (Vite only bundles index.html).
+     Scenes are selected by URL hash: /landing-shots.html#hero -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>VetTempo landing shots</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/landing-shots/main.tsx"></script>
+  </body>
+</html>
