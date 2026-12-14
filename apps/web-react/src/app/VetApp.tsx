@@ -16,6 +16,7 @@ import { ClientDetailPage } from '@/features/vet/ClientDetailPage';
 import { ProfileSettingsPage } from '@/features/profile/ProfileSettingsPage';
 import { PetForm } from '@/features/pets/PetForm';
 import { PetDetailPage } from '@/features/pets/PetDetailPage';
+import { MedicationPage } from '@/features/medications/MedicationPage';
 import { ClinicSettingsPage } from '@/features/clinic/ClinicSettingsPage';
 import { IncomingMessageToast } from '@/features/chat/IncomingMessageToast';
 import { CancelledAppointmentToast } from '@/features/vet/CancelledAppointmentToast';
@@ -67,6 +68,7 @@ export function VetApp() {
         <Route path="clients/:ownerId/pets/new" element={<PetForm />} />
         <Route path="clients/:ownerId/pets/:petId" element={<PetDetailPage />} />
         <Route path="clients/:ownerId/pets/:petId/edit" element={<PetForm />} />
+        <Route path="clients/:ownerId/pets/:petId/medicamentos/:medId" element={<MedicationPage />} />
         <Route path="chat" element={<VetChatPage />} />
         <Route
           path="clinic"

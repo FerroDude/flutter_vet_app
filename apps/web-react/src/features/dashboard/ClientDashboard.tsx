@@ -140,10 +140,11 @@ export function ClientDashboard() {
                 key={m.id}
                 med={m}
                 petName={petName.get(m.petId)}
+                to={`/pets/${m.petId}/medicamentos/${m.id}`}
                 onLogDose={() => void run(logDoseTaken(uid, m.petId, m.id, new Date()), t('agenda.doseLogged'))}
                 onUndo={() => void run(undoLastDose(uid, m.petId, m.id))}
-                onEdit={() => navigate(`/pets/${m.petId}`)}
-                onDelete={() => navigate(`/pets/${m.petId}`)}
+                onEdit={() => navigate(`/pets/${m.petId}/medicamentos/${m.id}`)}
+                onDelete={() => navigate(`/pets/${m.petId}/medicamentos/${m.id}`)}
                 onSetStatus={(s: MedicationStatus) => void run(setMedicationStatus(uid, m.petId, m.id, s))}
               />
             ))}

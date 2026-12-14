@@ -10,6 +10,7 @@ import { ClientDashboard } from '@/features/dashboard/ClientDashboard';
 import { PetsPage } from '@/features/pets/PetsPage';
 import { PetForm } from '@/features/pets/PetForm';
 import { PetDetailPage } from '@/features/pets/PetDetailPage';
+import { MedicationPage } from '@/features/medications/MedicationPage';
 import { AgendaPage } from '@/features/calendar/AgendaPage';
 import { AppointmentPage } from '@/features/calendar/AppointmentPage';
 import { ChatPage } from '@/features/chat/ChatPage';
@@ -68,6 +69,7 @@ export function ClientApp() {
         <Route path="pets/new" element={<PetForm />} />
         <Route path="pets/:petId" element={<PetDetailPage />} />
         <Route path="pets/:petId/edit" element={<PetForm />} />
+        <Route path="pets/:petId/medicamentos/:medId" element={<MedicationPage />} />
         <Route path="agenda" element={<AgendaPage />} />
         <Route path="agenda/consultas/:eventId" element={<AppointmentPage />} />
         {clinicId && <Route path="chat" element={<ChatPage />} />}

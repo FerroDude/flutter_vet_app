@@ -1,14 +1,17 @@
-import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import {
   Activity,
   BellPlus,
+  Building2,
   CalendarClock,
   CalendarDays,
   Check,
+  Clock,
   MapPin,
   MessageSquare,
+  PawPrint,
   Pencil,
   Pill,
   Plus,
@@ -47,7 +50,7 @@ import {
   startOfDay,
   timeFmt,
 } from '@/lib/format';
-import { frequencyText, symptomLabel } from '@/lib/medText';
+import { symptomLabel } from '@/lib/medText';
 import { t } from '@/i18n';
 import { cn } from '@/lib/cn';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -70,7 +73,6 @@ const vetBooked = (e: CalendarEvent) => e.type === EventType.appointment && Bool
 /** Client agenda: requests to the vet, the month calendar and upcoming visits. */
 export function AgendaPage() {
   const { firebaseUser, profile } = useAuth();
-  const navigate = useNavigate();
   const uid = firebaseUser?.uid ?? '';
   const confirm = useConfirm();
   const { clinicId, clinics } = useActiveClinic();
@@ -222,55 +224,60 @@ export function AgendaPage() {
             {nothing ? (
               <EmptyState icon={<CalendarDays size={32} />} title={t('agenda.nothing.title')} description={t('agenda.nothing.body')} />
             ) : (
-              <div className="space-y-2">
-                {selectedMeds.map((m) => (
-                  <MedRow
-                    key={m.id}
-                    med={m}
-                    day={day}
-                    petName={petName.get(m.petId)}
-                    onLog={() => {
-                      const now = new Date();
-                      const at = new Date(day);
-                      at.setHours(now.getHours(), now.getMinutes());
-                      void run(logDoseTaken(uid, m.petId, m.id, at), t('agenda.doseLogged'));
-                    }}
-                  />
-                ))}
-                {selected.events.map((e) => (
-                  <EventRow
-                    key={e.id}
-                    event={e}
-                    petName={e.petId ? petName.get(e.petId) : undefined}
-                    clinicName={e.type === EventType.appointment ? clinicName(e.clinicId) : null}
-                    onOpen={
-                      e.type === EventType.appointment
-                        ? () => navigate(`/agenda/consultas/${e.id}`)
-                        : undefined
-                    }
-                    onEdit={vetBooked(e) || isCancelled(e) ? undefined : () => setEditing(e)}
-                    onDelete={vetBooked(e) ? undefined : () => void removeEvent(e)}
-                    onToggle={
-                      e.type === EventType.note
-                        ? () => void run(setEventCompleted(uid, e.id, !e.isCompleted))
-                        : undefined
-                    }
-                  />
-                ))}
-                {selected.symptoms.map((s) => (
-                  <Row
-                    key={s.id}
-                    color="bg-event-symptom"
-                    title={symptomLabel(s.type)}
-                    meta={[timeFmt.format(s.timestamp), petName.get(s.petId), s.note].filter(Boolean).join(' · ')}
-                    actions={
-                      <IconAction label={t('agenda.deleteSymptom')} danger onClick={() => void run(deleteSymptom(uid, s.petId, s.id))}>
-                        <Trash2 size={15} />
-                      </IconAction>
-                    }
-                  />
-                ))}
-              </div>
+              <Card>
+                <ul className="divide-y divide-border">
+                  {selectedMeds.map((m) => (
+                    <MedRow
+                      key={m.id}
+                      med={m}
+                      day={day}
+                      petName={petName.get(m.petId)}
+                      onLog={() => {
+                        const now = new Date();
+                        const at = new Date(day);
+                        at.setHours(now.getHours(), now.getMinutes());
+                        return run(logDoseTaken(uid, m.petId, m.id, at), t('agenda.doseLogged'));
+                      }}
+                    />
+                  ))}
+                  {selected.events.map((e) => (
+                    <EventRow
+                      key={e.id}
+                      event={e}
+                      petName={e.petId ? petName.get(e.petId) : undefined}
+                      clinicName={e.type === EventType.appointment ? clinicName(e.clinicId) : null}
+                      onEdit={vetBooked(e) || isCancelled(e) ? undefined : () => setEditing(e)}
+                      onDelete={vetBooked(e) ? undefined : () => void removeEvent(e)}
+                      onToggle={
+                        e.type === EventType.note
+                          ? () => void run(setEventCompleted(uid, e.id, !e.isCompleted))
+                          : undefined
+                      }
+                    />
+                  ))}
+                  {selected.symptoms.map((s) => (
+                    <Row
+                      key={s.id}
+                      color="bg-event-symptom"
+                      title={symptomLabel(s.type)}
+                      meta={
+                        <>
+                          <MetaPiece icon={<Clock size={12} />}>{timeFmt.format(s.timestamp)}</MetaPiece>
+                          {petName.get(s.petId) && (
+                            <MetaPiece icon={<PawPrint size={12} />}>{petName.get(s.petId)}</MetaPiece>
+                          )}
+                        </>
+                      }
+                      extra={s.note}
+                      actions={
+                        <IconAction label={t('agenda.deleteSymptom')} danger onClick={() => void run(deleteSymptom(uid, s.petId, s.id))}>
+                          <Trash2 size={15} />
+                        </IconAction>
+                      }
+                    />
+                  ))}
+                </ul>
+              </Card>
             )}
           </section>
         </div>
@@ -381,23 +388,54 @@ function RequestRow({
   );
 }
 
-function MedRow({ med, day, petName, onLog }: { med: Medication; day: Date; petName?: string; onLog: () => void }) {
+function MedRow({ med, day, petName, onLog }: { med: Medication; day: Date; petName?: string; onLog: () => Promise<unknown> }) {
   const expected = dosesExpectedOnDate(med, day);
   const taken = dosesTakenOnDate(med, day);
   const done = expected > 0 && taken >= expected;
   const future = startOfDay(day).getTime() > startOfDay(new Date()).getTime();
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
+  const log = async () => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    try {
+      await onLog();
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
   return (
     <Row
       color="bg-event-medication"
-      title={[med.name, petName].filter(Boolean).join(' · ')}
-      meta={`${med.dosage} · ${frequencyText(med.frequency)}${future ? '' : ` · ${t('agenda.dosesTaken', { taken, expected })}`}`}
+      to={`/pets/${med.petId}/medicamentos/${med.id}`}
+      title={med.name}
+      meta={
+        <>
+          {petName && <MetaPiece icon={<PawPrint size={12} />}>{petName}</MetaPiece>}
+          <MetaPiece icon={<Pill size={12} />}>{med.dosage}</MetaPiece>
+        </>
+      }
       actions={
-        future ? undefined : done ? (
-          <Check size={18} className="text-success" aria-label={t('agenda.dosesDone')} />
-        ) : (
-          <Button variant="outline" className="h-8 px-3 text-xs" onClick={onLog}>
-            <Check size={14} /> {t('agenda.logDose')}
-          </Button>
+        future ? undefined : (
+          <>
+            <span
+              className="text-xs tabular-nums text-muted-foreground"
+              aria-label={t('agenda.dosesTaken', { taken, expected })}
+            >
+              {taken}/{expected}
+            </span>
+            {done ? (
+              <span className="inline-flex h-8 items-center gap-1 rounded-(--radius-pill) bg-success/10 px-3 text-xs font-medium text-success">
+                <Check size={14} /> {t('agenda.done')}
+              </span>
+            ) : (
+              <Button variant="outline" size="sm" loading={busy} onClick={() => void log()}>
+                <Check size={14} /> {t('agenda.logDose')}
+              </Button>
+            )}
+          </>
         )
       }
     />
@@ -408,7 +446,6 @@ function EventRow({
   event: e,
   petName,
   clinicName,
-  onOpen,
   onEdit,
   onDelete,
   onToggle,
@@ -417,7 +454,6 @@ function EventRow({
   petName?: string;
   /** Resolved clinic name, only when the client has ≥2 clinics. */
   clinicName?: string | null;
-  onOpen?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
   onToggle?: () => void;
@@ -425,19 +461,24 @@ function EventRow({
   const completed = e.type === EventType.note && e.isCompleted;
   const appt = e.type === EventType.appointment ? e : null;
   const cancelled = Boolean(appt?.cancelledAt);
-  const row = (
+  return (
     <Row
       color={appt ? 'bg-event-appointment' : 'bg-accent'}
       title={eventTitle(e.title)}
       strike={completed || cancelled}
-      meta={[
-        timeFmt.format(e.dateTime),
-        petName,
-        appt?.bookedByVetId && (appt.vetName || t('common.vet')),
-        appt?.bookedByVetId && clinicName,
-      ]
-        .filter(Boolean)
-        .join(' · ')}
+      to={appt ? `/agenda/consultas/${e.id}` : undefined}
+      meta={
+        <>
+          <MetaPiece icon={<Clock size={12} />}>{timeFmt.format(e.dateTime)}</MetaPiece>
+          {petName && <MetaPiece icon={<PawPrint size={12} />}>{petName}</MetaPiece>}
+          {appt?.bookedByVetId && (
+            <MetaPiece icon={<Stethoscope size={12} />}>{appt.vetName || t('common.vet')}</MetaPiece>
+          )}
+          {appt?.bookedByVetId && clinicName && (
+            <MetaPiece icon={<Building2 size={12} />}>{clinicName}</MetaPiece>
+          )}
+        </>
+      }
       extra={
         cancelled ? (
           <span className="font-medium text-destructive">{t('agenda.cancelled')}{appt?.cancelReason ? ` — ${appt.cancelReason}` : ''}</span>
@@ -452,7 +493,7 @@ function EventRow({
         ) : null
       }
       actions={
-        <span className="contents" onClick={(ev) => ev.stopPropagation()}>
+        <>
           {onToggle && (
             <IconAction label={completed ? t('agenda.markTodo') : t('agenda.markDone')} onClick={onToggle} active={completed}>
               <Check size={15} />
@@ -468,26 +509,18 @@ function EventRow({
               <Trash2 size={15} />
             </IconAction>
           )}
-        </span>
+        </>
       }
     />
   );
-  if (!onOpen) return row;
+}
+
+function MetaPiece({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={onOpen}
-      onKeyDown={(ev) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          onOpen();
-        }
-      }}
-      className="cursor-pointer rounded-(--radius-lg) transition-shadow hover:shadow-(--shadow-md)"
-    >
-      {row}
-    </div>
+    <span className="inline-flex min-w-0 items-center gap-1">
+      <span className="shrink-0" aria-hidden="true">{icon}</span>
+      <span className="truncate">{children}</span>
+    </span>
   );
 }
 
@@ -498,30 +531,47 @@ export function Row({
   extra,
   actions,
   strike,
+  to,
 }: {
   color: string;
   title: string;
-  meta?: string;
+  meta?: React.ReactNode;
   extra?: React.ReactNode;
   actions?: React.ReactNode;
   strike?: boolean;
+  to?: string;
 }) {
-  return (
-    <Card className="p-3">
-      <div className="flex flex-wrap items-start gap-3">
-        <span className={cn('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full', color)} />
-        <div className="min-w-0 flex-1 basis-48">
-          <p className={cn('break-words text-sm font-medium text-foreground', strike && 'line-through opacity-60')}>
-            {title}
-          </p>
-          {meta && <p className="break-words text-xs text-muted-foreground">{meta}</p>}
-          {extra && <p className="mt-0.5 text-xs text-muted-foreground">{extra}</p>}
-        </div>
-        {actions && (
-          <div className="ml-auto flex shrink-0 items-center gap-1">{actions}</div>
-        )}
+  const main = (
+    <>
+      <span className={cn('mt-1.5 h-2 w-2 shrink-0 rounded-full', color)} />
+      <div className="min-w-0 flex-1">
+        <p className={cn('line-clamp-2 break-words text-sm font-medium text-foreground', strike && 'line-through opacity-60')}>
+          {title}
+        </p>
+        {meta && <p className="mt-0.5 flex min-w-0 items-center gap-x-3 text-xs text-muted-foreground">{meta}</p>}
+        {extra && <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{extra}</p>}
       </div>
-    </Card>
+    </>
+  );
+  return (
+    <li
+      className={cn(
+        'flex min-h-16 items-center gap-3 px-4 py-3',
+        to && 'transition-colors duration-100 [@media(hover:hover)]:hover:bg-secondary/50',
+      )}
+    >
+      {to ? (
+        <Link
+          to={to}
+          className="flex min-w-0 flex-1 items-start gap-3 rounded-(--radius-sm) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          {main}
+        </Link>
+      ) : (
+        <div className="flex min-w-0 flex-1 items-start gap-3">{main}</div>
+      )}
+      {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
+    </li>
   );
 }
 
@@ -544,7 +594,7 @@ function IconAction({
       onClick={onClick}
       aria-label={label}
       className={cn(
-        'rounded-(--radius-sm) p-1.5 hover:bg-secondary',
+        'grid h-9 w-9 place-items-center rounded-(--radius-sm) hover:bg-secondary',
         active ? 'text-primary' : 'text-muted-foreground',
         danger && 'hover:text-destructive',
       )}

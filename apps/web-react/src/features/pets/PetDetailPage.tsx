@@ -203,6 +203,7 @@ export function PetDetailPage() {
               <MedicationCard
                 key={m.id}
                 med={m}
+                to={`${isVetView ? `/clients/${ownerId}/pets` : '/pets'}/${pet.id}/medicamentos/${m.id}`}
                 onLogDose={() => void run(logDoseTaken(uid, pet.id, m.id, new Date()), t('agenda.doseLogged'))}
                 onUndo={() =>
                   void undoLastDose(uid, pet.id, m.id).then((ok) =>
