@@ -7,6 +7,7 @@ import { EventType, type PetSymptom, type Medication } from '@vetplus/shared';
 import { useAuth } from '@/auth/AuthProvider';
 import { useActiveClinic } from '@/app/ClinicProvider';
 import { useDoc, useCollection } from '@/lib/useFirestore';
+import { useBack } from '@/lib/useBack';
 import { petDoc, mapPet, petAgeLabel, symptomsQuery, mapSymptom, deleteSymptom, type Pet } from '@/lib/petService';
 import {
   medsQuery,
@@ -55,6 +56,7 @@ export function PetDetailPage() {
   );
   const uid = (isVetView ? ownerId : firebaseUser?.uid) ?? '';
   const back = isVetView ? `/clients/${ownerId}` : '/pets';
+  const goBack = useBack(back);
   const vetName = profile?.displayName?.trim() || t('common.vet');
 
   const ref = useMemo(() => (uid && petId ? petDoc(uid, petId) : null), [uid, petId]);
@@ -112,10 +114,10 @@ export function PetDetailPage() {
     <div className="mx-auto max-w-3xl">
       <button
         type="button"
-        onClick={() => navigate(back)}
+        onClick={goBack}
         className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft size={16} /> {isVetView ? t('common.client') : t('nav.pets')}
+        <ArrowLeft size={16} /> {t('common.back')}
       </button>
 
       <div className="mb-6 flex flex-wrap items-center gap-4">

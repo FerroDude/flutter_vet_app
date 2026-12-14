@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ArrowLeft, Check, MoreVertical, PawPrint, Pencil, Pill, Trash2, Undo2 } from 'lucide-react';
 import {
@@ -42,18 +42,19 @@ import { statusKey } from './MedicationCard';
 import { MedicationFormDialog } from './MedicationFormDialog';
 import { DoseHistoryGrid } from './DoseHistoryGrid';
 import { useDoseHistoryEdit } from './useDoseHistoryEdit';
+import { useBack } from '@/lib/useBack';
 
 /** One medication's page. Clients open /pets/:petId/medicamentos/:medId; the vet
  *  opens the client's med at /clients/:ownerId/pets/:petId/medicamentos/:medId. */
 export function MedicationPage() {
   const { petId = '', medId = '', ownerId } = useParams<{ petId: string; medId: string; ownerId?: string }>();
   const navigate = useNavigate();
-  const location = useLocation();
   const confirm = useConfirm();
   const { firebaseUser, role } = useAuth();
   const isVetView = role === 'vet' && Boolean(ownerId);
   const uid = (isVetView ? ownerId : firebaseUser?.uid) ?? '';
   const petPath = isVetView ? `/clients/${ownerId}/pets/${petId}` : `/pets/${petId}`;
+  const back = useBack(petPath);
 
   const ref = useMemo(() => (uid && petId && medId ? medDoc(uid, petId, medId) : null), [uid, petId, medId]);
   const { data: med, loading } = useDoc<Medication>(ref, mapMedication);
@@ -94,7 +95,7 @@ export function MedicationPage() {
         med={med}
         petName={pet?.name}
         petPath={petPath}
-        onBack={() => (location.key !== 'default' ? navigate(-1) : navigate(petPath))}
+        onBack={back}
         onEdit={() => setEditOpen(true)}
         onLog={() => run(logDoseTaken(uid, petId, med.id, new Date()), t('agenda.doseLogged'))}
         onUndo={() =>

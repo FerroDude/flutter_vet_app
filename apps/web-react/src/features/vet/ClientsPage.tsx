@@ -15,6 +15,7 @@ import { Dialog } from '@/components/ui/Dialog';
 import { TextField } from '@/components/ui/TextField';
 import { PetAvatar } from '@/components/ui/PetAvatar';
 import { Spinner } from '@/components/Spinner';
+import { useUrlParams } from '@/lib/useUrlParams';
 import { t } from '@/i18n';
 
 export function ClientsPage() {
@@ -22,7 +23,8 @@ export function ClientsPage() {
   const { clinicId } = useActiveClinic();
   const { clients, pending, error, loading } = useClinicClients(clinicId);
 
-  const [search, setSearch] = useState('');
+  const [params, patch] = useUrlParams();
+  const search = params.get('q') ?? '';
   const [addOpen, setAddOpen] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -124,7 +126,7 @@ export function ClientsPage() {
           <input
             type="search"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => patch({ q: e.target.value })}
             placeholder={t('vet.clients.search')}
             aria-label={t('vet.clients.searchAria')}
             className="h-11 w-full rounded-(--radius-md) border border-input bg-card pl-9 pr-3 text-sm text-foreground focus-visible:border-ring focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-ring"

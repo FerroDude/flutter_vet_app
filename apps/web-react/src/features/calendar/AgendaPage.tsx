@@ -32,6 +32,7 @@ import {
 import { useAuth } from '@/auth/AuthProvider';
 import { useActiveClinic } from '@/app/ClinicProvider';
 import { useCollection } from '@/lib/useFirestore';
+import { useCalendarView } from '@/lib/calendarParams';
 import { eventsQuery, mapEvent, deleteEvent, setEventCompleted, isCancelled, type CalendarEvent } from '@/lib/eventService';
 import { petsQuery, mapPet, deleteSymptom, type Pet } from '@/lib/petService';
 import { logDoseTaken } from '@/lib/medicationService';
@@ -96,9 +97,7 @@ export function AgendaPage() {
   // gets a clinic chip when the client belongs to more than one clinic.
   const requests = allRequests;
 
-  const today = startOfDay(new Date());
-  const [month, setMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
-  const [day, setDay] = useState(today);
+  const { month, day, setMonth, setDay } = useCalendarView();
 
   const [requestOpen, setRequestOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);

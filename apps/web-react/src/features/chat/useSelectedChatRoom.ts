@@ -9,7 +9,7 @@ export function useSelectedChatRoom(): [string | null, (id: string | null) => vo
   const [params, setParams] = useSearchParams();
   const selectedId = params.get('room');
   const setSelectedId = (id: string | null) => {
-    const next = new URLSearchParams(params);
+    const next = new URLSearchParams(window.location.search);
     if (id) next.set('room', id);
     else next.delete('room');
     setParams(next, { replace: true });

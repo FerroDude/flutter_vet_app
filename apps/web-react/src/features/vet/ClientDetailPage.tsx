@@ -17,6 +17,7 @@ import {
   Send,
 } from 'lucide-react';
 import { useVetAppointments } from '@/lib/useVetAppointments';
+import { useBack } from '@/lib/useBack';
 import { useActiveClinic } from '@/app/ClinicProvider';
 import { VetAppointmentDialog } from './VetAppointmentDialog';
 import { type UserProfile } from '@vetplus/shared';
@@ -54,6 +55,7 @@ export function ClientDetailPage() {
   const { ownerId = '' } = useParams();
   const { firebaseUser, profile } = useAuth();
   const navigate = useNavigate();
+  const back = useBack('/clients');
   const uid = firebaseUser?.uid ?? '';
   const staffName = profile?.displayName?.trim() || profile?.email || t('common.vet');
 
@@ -162,10 +164,10 @@ export function ClientDetailPage() {
     <div className="mx-auto max-w-3xl">
       <button
         type="button"
-        onClick={() => navigate('/clients')}
+        onClick={back}
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft size={16} /> {t('vet.clients')}
+        <ArrowLeft size={16} /> {t('common.back')}
       </button>
 
       {loading && !owner ? (

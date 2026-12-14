@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PawPrint, Plus, Search, Cake } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { PetAvatar } from '@/components/ui/PetAvatar';
 import { PageSpinner } from '@/components/Spinner';
+import { useUrlParams } from '@/lib/useUrlParams';
 import { t } from '@/i18n';
 
 export function PetsPage() {
@@ -18,7 +19,8 @@ export function PetsPage() {
   const uid = firebaseUser?.uid ?? '';
   const query = useMemo(() => (uid ? petsQuery(uid) : null), [uid]);
   const { data: pets, loading } = useCollection<Pet>(query, mapPet);
-  const [search, setSearch] = useState('');
+  const [params, patch] = useUrlParams();
+  const search = params.get('q') ?? '';
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -49,7 +51,7 @@ export function PetsPage() {
           />
           <input
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => patch({ q: e.target.value })}
             placeholder={t('pets.search')}
             className="h-11 w-full rounded-(--radius-md) border border-input bg-card pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-ring"
           />

@@ -6,6 +6,8 @@ import { AppointmentRequestStatus, MessageType, type AppointmentRequest } from '
 import { useAuth } from '@/auth/AuthProvider';
 import { useActiveClinic } from '@/app/ClinicProvider';
 import { useVetAppointments } from '@/lib/useVetAppointments';
+import { useUrlParams } from '@/lib/useUrlParams';
+import { useCalendarView } from '@/lib/calendarParams';
 import { deleteEvent, type AppointmentEvent } from '@/lib/eventService';
 import {
   confirmRequest,
@@ -63,7 +65,9 @@ export function VetAgendaPage() {
   const { mine: myRequests, pool: poolRequests } = useClinicRequests(clinicId, uid);
 
   // Agenda scope: mine (default), everyone, or one vet of the clinic.
-  const [scope, setScope] = useState('mine');
+  const [params, patch] = useUrlParams();
+  const scope = params.get('scope') ?? 'mine';
+  const setScope = (v: string) => patch({ scope: v === 'mine' ? null : v });
   const vets = useMemo(
     () => [...members].filter((m) => m.active).sort((a, b) => a.displayName.localeCompare(b.displayName)),
     [members],
@@ -86,10 +90,9 @@ export function VetAgendaPage() {
       r.status === AppointmentRequestStatus.denied,
   );
 
-  const today = startOfDay(new Date());
-  const [month, setMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
-  const [day, setDay] = useState(today);
-  const [showHandled, setShowHandled] = useState(false);
+  const { month, day, setMonth, setDay } = useCalendarView();
+  const showHandled = params.get('handled') === '1';
+  const setShowHandled = (v: boolean) => patch({ handled: v ? '1' : null });
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<AppointmentEvent | null>(null);
   const [answering, setAnswering] = useState<{ request: AppointmentRequest; mode: 'confirm' | 'deny' } | null>(null);
@@ -312,7 +315,7 @@ export function VetAgendaPage() {
         <section className="mt-8">
           <button
             type="button"
-            onClick={() => setShowHandled((v) => !v)}
+            onClick={() => setShowHandled(!showHandled)}
             className="text-sm font-medium text-muted-foreground hover:text-foreground"
             aria-expanded={showHandled}
           >

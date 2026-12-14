@@ -20,6 +20,7 @@ import {
 } from '@/lib/petService';
 import { useDoc } from '@/lib/useFirestore';
 import { errorMessage } from '@/lib/format';
+import { useBack } from '@/lib/useBack';
 import { t } from '@/i18n';
 import { PetPhotoPicker } from './PetPhotoPicker';
 import { refreshPetTag } from '@/lib/petTagService';
@@ -67,6 +68,9 @@ export function PetForm() {
   const uid = ownerParam || firebaseUser?.uid || '';
   const isVetView = role === 'vet' && Boolean(ownerParam);
   const petBase = isVetView ? `/clients/${ownerParam}/pets` : '/pets';
+  const back = useBack(
+    isEdit ? `${petBase}/${petId}` : isVetView ? `/clients/${ownerParam}` : '/pets',
+  );
 
   const ref = useMemo(
     () => (isEdit && uid ? petDoc(uid, petId!) : null),
@@ -148,8 +152,11 @@ export function PetForm() {
 
       toast.success(isEdit ? t('pets.updated') : t('pets.added'));
       if (photoError) toast.error(t('pets.photoFailed', { error: photoError }));
-      // New pet → back to the list of pets (client: Animais; vet: the client page).
-      navigate(isEdit ? `${petBase}/${id}` : isVetView ? `/clients/${ownerParam}` : '/pets');
+      // Edit → back where the user came from (the pet page). New pet → back to
+      // the list of pets (client: Animais; vet: the client page), replacing so
+      // Back doesn't reopen the form.
+      if (isEdit) back();
+      else navigate(isVetView ? `/clients/${ownerParam}` : '/pets', { replace: true });
     } catch (e) {
       toast.error(errorMessage(e));
     }
@@ -161,7 +168,7 @@ export function PetForm() {
     try {
       await deletePet(uid, petId);
       toast.success(t('pets.deleted'));
-      navigate('/pets');
+      navigate(isVetView ? `/clients/${ownerParam}` : '/pets', { replace: true });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t('pets.deleteFailed'));
       setDeleting(false);
@@ -172,7 +179,7 @@ export function PetForm() {
     <div className="mx-auto max-w-2xl">
       <button
         type="button"
-        onClick={() => navigate(-1)}
+        onClick={back}
         className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft size={16} /> {t('common.back')}

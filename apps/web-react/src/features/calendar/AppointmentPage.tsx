@@ -24,12 +24,14 @@ import { Dialog } from '@/components/ui/Dialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Textarea } from '@/components/ui/Textarea';
 import { AddToCalendar } from './AddToCalendar';
+import { useBack } from '@/lib/useBack';
 import { t } from '@/i18n';
 
 /** Client view of one appointment: details + one-shot cancel with reason. */
 export function AppointmentPage() {
   const { eventId = '' } = useParams<{ eventId: string }>();
   const navigate = useNavigate();
+  const back = useBack('/agenda');
   const { firebaseUser, profile } = useAuth();
   const uid = firebaseUser?.uid ?? '';
 
@@ -114,10 +116,10 @@ export function AppointmentPage() {
     <div className="mx-auto max-w-2xl">
       <button
         type="button"
-        onClick={() => navigate('/agenda')}
+        onClick={back}
         className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft size={16} /> {t('common.agenda')}
+        <ArrowLeft size={16} /> {t('common.back')}
       </button>
 
       <div className="mb-6 flex flex-wrap items-center gap-3">

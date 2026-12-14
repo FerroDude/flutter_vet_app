@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Inbox, Search } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
 import { useActiveClinic } from '@/app/ClinicProvider';
@@ -9,6 +9,7 @@ import { cn } from '@/lib/cn';
 import { Conversation } from '@/features/chat/Conversation';
 import { RoomListItem } from '@/features/chat/RoomListItem';
 import { useSelectedChatRoom } from '@/features/chat/useSelectedChatRoom';
+import { useUrlParams } from '@/lib/useUrlParams';
 import { CHAT_PAGE_HEIGHT } from '@/features/chat/chatLayout';
 import { t } from '@/i18n';
 
@@ -20,7 +21,8 @@ export function VetChatPage() {
   const { mine: rooms, pool } = useClinicRooms(clinicId, uid);
   const { clients } = useClients(clinicId);
   const [selectedId, setSelectedId] = useSelectedChatRoom();
-  const [search, setSearch] = useState('');
+  const [params, patch] = useUrlParams();
+  const search = params.get('q') ?? '';
 
   // Prefer the live displayName over the name stored on the room.
   const nameOf = useMemo(() => {
@@ -52,7 +54,7 @@ export function VetChatPage() {
               <input
                 type="search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => patch({ q: e.target.value })}
                 placeholder={t('chat.searchName')}
                 aria-label={t('chat.searchName')}
                 className="h-10 w-full rounded-(--radius-md) border border-input bg-card pl-8 pr-3 text-sm text-foreground focus-visible:border-ring focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-ring"
