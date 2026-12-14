@@ -385,13 +385,14 @@ function MedRow({ med, day, petName, onLog }: { med: Medication; day: Date; petN
   const expected = dosesExpectedOnDate(med, day);
   const taken = dosesTakenOnDate(med, day);
   const done = expected > 0 && taken >= expected;
+  const future = startOfDay(day).getTime() > startOfDay(new Date()).getTime();
   return (
     <Row
       color="bg-event-medication"
       title={[med.name, petName].filter(Boolean).join(' · ')}
-      meta={`${med.dosage} · ${frequencyText(med.frequency)} · ${t('agenda.dosesTaken', { taken, expected })}`}
+      meta={`${med.dosage} · ${frequencyText(med.frequency)}${future ? '' : ` · ${t('agenda.dosesTaken', { taken, expected })}`}`}
       actions={
-        done ? (
+        future ? undefined : done ? (
           <Check size={18} className="text-success" aria-label={t('agenda.dosesDone')} />
         ) : (
           <Button variant="outline" className="h-8 px-3 text-xs" onClick={onLog}>

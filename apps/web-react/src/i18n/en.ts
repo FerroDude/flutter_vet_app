@@ -34,6 +34,7 @@ export const en: Record<TKey, string> = {
   'errors.save': "Couldn't save",
   'errors.msgNotFound': 'Message not found',
   'errors.medNotFound': 'Medication not found',
+  'errors.futureDose': "Future doses can't be logged",
 
   'nav.dashboard': 'Dashboard',
   'nav.pets': 'Pets',

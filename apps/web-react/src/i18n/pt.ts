@@ -32,6 +32,7 @@ export const pt = {
   'errors.save': 'Não foi possível guardar',
   'errors.msgNotFound': 'Mensagem não encontrada',
   'errors.medNotFound': 'Medicação não encontrada',
+  'errors.futureDose': 'Não é possível registar doses futuras',
 
   'nav.dashboard': 'Painel',
   'nav.pets': 'Animais',

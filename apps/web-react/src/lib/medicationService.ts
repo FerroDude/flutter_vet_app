@@ -226,6 +226,7 @@ export async function logDoseTaken(
   scheduledTime: Date,
   notes?: string,
 ): Promise<void> {
+  if (scheduledTime.getTime() > Date.now()) throw new Error(t('errors.futureDose'));
   const ref = medDoc(uid, petId, medId);
   await runTransaction(db, async (tx) => {
     const snap = await tx.get(ref);
